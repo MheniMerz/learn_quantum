@@ -14,6 +14,21 @@ export default {
       { icon: 'layers', text: 'Two crossed filters block everything, but a 45° filter between them lets 1 in 4 through.' },
     ],
   },
+  deeper: `
+    <p>Polarised sunglasses cut glare because light waves have a direction of wiggle. Light is an oscillating electric field, and its polarisation is the line along which the field swings, always across the direction of travel. It can be vertical, horizontal or anywhere between.</p>
+    <h4>Splitting a beam</h4>
+    <p>A calcite crystal lets light of one polarisation go straight on and bends the perpendicular polarisation into a second beam. Put a detector in each beam and you learn how much of the light was vertical and how much horizontal. Diagonal light splits equally. Yet diagonal light is not a plain mixture of the two. A second crystal turned to the diagonal directions passes it without any split, while ordinary sunlight, which really is a mixture, divides in two. The vertical and horizontal parts of diagonal light swing in step, and that agreement is called coherence.</p>
+    <h4>One photon at a time</h4>
+    <p>Now send a single diagonal photon into the vertical and horizontal crystal. It is never cut in half. One detector clicks and the other stays silent, and which one it is, is a fair coin toss. This is not a gap in our knowledge. You know everything that quantum theory allows you to know about the photon, and the outcome is still unpredictable. Turn the crystal to match the photon and the result becomes certain. For any known polarisation, one such question has a sure answer.</p>
+    <h4>Predicting the odds</h4>
+    <p>Draw the polarisation as an arrow of length 1 and look at its shadows along the two crystal directions, of lengths a and b. They satisfy a² + b² = 1, and the squares are the probabilities of the two outcomes. A photon tilted 30° from horizontal exits as horizontal with probability cos²30° = 0.75 and as vertical with probability 0.25. This rule, the Born rule, is Malus’s law applied to single photons.</p>
+    <h4>What a measurement does</h4>
+    <ul>
+    <li>The photon that comes out is lined up with the crystal. The measurement has changed it.</li>
+    <li>The questions vertical or horizontal and diagonal or antidiagonal cannot both be answered for one photon. Asking the first scrambles the second.</li>
+    <li>A single photon of unknown polarisation cannot be measured to find out what it was. The result horizontal only says it was not exactly vertical.</li>
+    </ul>
+    <p>If many photons are prepared identically, the picture changes. Measure some one way and the rest another way, and the polarisation can be reconstructed. That limit on single photons is what makes quantum key distribution secure, as the next lessons show.</p>`,
   math: `
     <p>Polarisation maps neatly onto qubit states:</p>
     <div class="eq">vertical = |0⟩ &nbsp; horizontal = |1⟩ &nbsp; diagonal (+45°) = |+⟩ &nbsp; antidiagonal (−45°) = |−⟩</div>
@@ -33,18 +48,30 @@ export default {
     ],
     note: 'Real photonic qubits come from attenuated lasers, quantum dots or crystals that split one photon into two. Polarisation is easy to control, but it drifts in long optical fibre, so many networks encode in timing or phase instead.',
   },
-  quiz: {
+  quiz: [{
     q: 'Vertical and horizontal polarisers are crossed, so no photon gets through. You slide a 45° polariser between them. What now?',
     options: ['Still nothing, extra filters only block more', 'About 1 in 4 photons arrives', 'Half of the photons arrive', 'All photons arrive'],
     answer: 1,
     why: 'The 45° filter measures each photon and re-prepares it at 45°. It then passes the 90° analyser with probability cos²45° = ½ each time, so ½ · ½ = ¼ arrive.',
-  },
+  }, {
+    q: 'A photon is polarised 30° away from horizontal. It meets a crystal set to sort horizontal from vertical. What is the chance it leaves in the horizontal beam?',
+    options: ['25%', '50%', '75%', '100%'],
+    answer: 2,
+    why: 'The chance is cos²30° = 0.866² ≈ 0.75. The vertical beam gets the remaining 25%.',
+  }, {
+    q: 'Bob receives one photon of unknown polarisation. He measures it with a horizontal and vertical crystal and it comes out horizontal. What can he conclude?',
+    options: ['The photon was horizontally polarised', 'The photon was diagonal', 'It was not exactly vertical, and little else', 'The photon had polarisation 45°'],
+    answer: 2,
+    why: 'A single measurement gives only a small part of the information. Many different polarisations can give the result horizontal, so Bob cannot recover the original state.',
+  }],
   terms: [
     ['Polarisation', 'The direction in which the electric field of a light wave oscillates. For a single photon it can carry a qubit.'],
     ['Polariser', 'A filter that passes light polarised along its axis and absorbs light polarised across it. For one photon it acts as a measurement.'],
     ['Malus’s law', 'The fraction of light passing a polariser is cos² of the angle between the light and the filter axis. For one photon it is the pass probability.'],
     ['Basis', 'A pair of perpendicular directions to measure along: vertical/horizontal or the two diagonals are the two used in lesson 10.'],
     ['Analyser', 'The last polariser in a chain, used to test what polarisation the photons have.'],
+    ['Calcite crystal', 'A transparent mineral that sends the two perpendicular polarisations into different beams, so a detector in each beam shows which way a photon was polarised.'],
+    ['Complementary measurements', 'Two questions about one photon, such as vertical or horizontal and diagonal or antidiagonal, that cannot both be answered. Asking one disturbs the other.'],
   ],
   code: `
 from qiskit import QuantumCircuit

@@ -132,7 +132,7 @@ em { font-style: normal; color: var(--accent); }
 /* panel */
 .panel { grid-area: panel; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: rgba(255, 250, 242, .5); border: 1px solid var(--line); border-radius: 18px; padding: 8px; }
 .tabs { display: flex; gap: 4px; padding: 6px 8px 0; overflow-x: auto; scrollbar-width: none; }
-.tab { font: 600 14.500px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 10px 9px; border-bottom: 3px solid transparent; white-space: nowrap; }
+.tab { font: 600 14px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 8px 8px 9px; border-bottom: 3px solid transparent; white-space: nowrap; }
 .tab:hover { color: var(--ink); }
 .tab.on { color: var(--ink); border-color: var(--accent); }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }

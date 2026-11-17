@@ -14,6 +14,21 @@ export default {
       { icon: 'shuffle', text: 'A Bell measurement inside each repeater joins two links into one longer link.' },
     ],
   },
+  deeper: `
+    <p>Quantum key distribution already works, but only over limited distances. Keys have been shared at about a million secret bits per second over 20 km of fibre, and links of around 300 km have been shown. Glass absorbs light. At 0.2 dB per km only 1 photon in 100 survives 100 km, and the loss compounds with every extra stretch of fibre.</p>
+    <h4>Why the usual fix fails</h4>
+    <p>A phone or internet line crosses a continent by boosting the signal every few tens of kilometres. For a qubit, boosting means copying, and an unknown quantum state cannot be copied. Reading the qubit and sending a fresh one on is no better, because a measurement disturbs the state. That is exactly what an eavesdropper does, and it is how Eve gets caught.</p>
+    <h4>One way round</h4>
+    <p>Light loses almost nothing in space, so satellites can send photons over very long ground distances. Satellite key distribution has now been shown, and a satellite can serve as a relay in a network.</p>
+    <h4>Another way: entanglement</h4>
+    <p>Teleportation shows that a qubit does not have to travel at all. If Alice and Bob share an entangled pair, they can teleport a qubit from one to the other. So the task becomes building shared entangled pairs over a long distance. A repeater does this in short hops. Each hop makes its own entangled pair and keeps trying until a signal announces success. A quantum memory holds each success while the neighbours catch up. Then a joint measurement at the repeater node, the same Bell measurement used in teleportation, links the two pairs. Its two neighbours become entangled with each other, though they never met. This is entanglement swapping. Two ordinary bits tell the end users which small fix is needed. Repeat along the chain to cover the full route.</p>
+    <h4>What is still missing</h4>
+    <ul>
+    <li>Sources that reliably emit exactly one photon at a known time, despite quantum randomness.</li>
+    <li>Memories that hold a qubit long enough, and with little error.</li>
+    <li>Nodes that work well enough to be built in large numbers.</li>
+    </ul>
+    <p>Physics sets no known barrier to any of these, so the remaining problems are engineering. Quantum links are likely to sit alongside existing networks rather than replace them, carrying keys and joining quantum computers where the ordinary internet cannot.</p>`,
   math: `
     <p>Fibre loss of 0.2 dB per km means the chance that a photon survives L km is:</p>
     <div class="eq">p(L) = 10<sup>−0.2·L/10</sup> = 10<sup>−L/50</sup></div>
@@ -32,7 +47,7 @@ export default {
     ],
     note: 'Today’s quantum networks are small testbeds with a few nodes, such as the three-node network built in Delft in 2021. A full quantum internet would serve key distribution, linking quantum computers, clock synchronisation and blind quantum computing.',
   },
-  quiz: {
+  quiz: [{
     q: 'Why can we not simply place an ordinary optical amplifier every 50 km to carry qubits across a continent?',
     options: [
       'Amplifiers are too expensive to build in large numbers',
@@ -42,7 +57,17 @@ export default {
     ],
     answer: 1,
     why: 'An amplifier makes extra copies of the light signal. For an unknown qubit that would be cloning, which is impossible, and the added noise would also destroy the state.',
-  },
+  }, {
+    q: 'A repeater holds one entangled pair with each of its two neighbours and makes a Bell measurement on its two halves. What is the result?',
+    options: ['Its two neighbours are now entangled with each other', 'The two pairs are amplified', 'The repeater’s qubit is copied to both neighbours', 'Nothing changes for the neighbours'],
+    answer: 0,
+    why: 'This is entanglement swapping. The measurement joins the far ends of the two short links into one longer entangled link, which the neighbours can then use for teleportation or key sharing.',
+  }, {
+    q: 'A photon survives 100 km of fibre with probability 1%. About how likely is it to survive 200 km?',
+    options: ['2%', '0.5%', '0.01%', '0.0001%'],
+    answer: 2,
+    why: 'Each 100 km multiplies the chance by 0.01, so 200 km gives 0.01 × 0.01 = 0.0001, which is 0.01%. Loss compounds, which is why long links need repeaters.',
+  }],
   terms: [
     ['Quantum repeater', 'A node that stores qubits and joins neighbouring entangled links, so a long link can be built from short ones.'],
     ['Entanglement swapping', 'A Bell measurement on one half of each of two entangled pairs. It entangles the two far ends, which never met.'],

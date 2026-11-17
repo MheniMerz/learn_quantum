@@ -112,11 +112,12 @@ function openLesson(i, { keepTab = false } = {}) {
 }
 
 /* ---------- right panel ---------- */
-const TABS = [['overview', 'Overview'], ['math', 'The math'], ['facts', 'Key facts'], ['quiz', 'Quiz']];
+const TABS = [['overview', 'Overview'], ['deeper', 'Go deeper'], ['math', 'Math'], ['facts', 'Facts'], ['quiz', 'Quiz']];
 function renderPanel() {
   const L = state.lessons[state.idx];
   const tabs = $('#tabs'); tabs.replaceChildren();
   for (const [id, name] of TABS) {
+    if (id === 'deeper' && !L.deeper) continue;
     tabs.append(h('button', { class: 'tab' + (state.tab === id ? ' on' : ''), role: 'tab', 'aria-selected': state.tab === id, onclick: () => { state.tab = id; renderPanel(); } }, name));
   }
   const body = $('#tabbody'); body.replaceChildren();
@@ -127,6 +128,9 @@ function renderPanel() {
     const ul = h('ul', { class: 'bullets' });
     for (const b of L.overview.bullets || []) ul.append(h('li', {}, `<span class="bico">${icon(b.icon)}</span><span>${b.text}</span>`));
     body.append(ul);
+  } else if (state.tab === 'deeper' && L.deeper) {
+    body.append(h('h2', {}, 'Go deeper'));
+    body.append(h('div', { class: 'prose' }, L.deeper));
   } else if (state.tab === 'math') {
     body.append(h('h2', {}, 'The math'));
     body.append(h('div', { class: 'prose' }, L.math || '<p>No formulas needed for this one.</p>'));
@@ -137,24 +141,27 @@ function renderPanel() {
     body.append(t);
     if (L.facts?.note) body.append(h('p', { class: 'note' }, L.facts.note));
   } else {
-    const q = L.quiz;
+    const qs = L.quiz ? [].concat(L.quiz) : [];
     body.append(h('h2', {}, 'Check yourself'));
-    if (!q) { body.append(h('p', {}, 'No quiz for this lesson.')); return; }
-    body.append(h('p', { class: 'question' }, q.q));
-    const opts = h('div', { class: 'opts' }); const why = h('p', { class: 'why', hidden: true });
-    q.options.forEach((o, k) => {
-      opts.append(h('button', {
-        class: 'opt', onclick: (ev) => {
-          const ok = k === q.answer;
-          for (const b of opts.children) b.classList.remove('bad');
-          ev.currentTarget.classList.add(ok ? 'good' : 'bad');
-          why.hidden = false;
-          why.innerHTML = ok ? `<b>Correct.</b> ${q.why}` : 'Not quite. Try the experiment again and have another go.';
-          if (ok) { for (const b of opts.children) b.disabled = true; markDone(L.id, true); }
-        },
-      }, `<span class="k">${'ABCD'[k]}</span><span>${o}</span>`));
+    if (!qs.length) { body.append(h('p', {}, 'No quiz for this lesson.')); return; }
+    let right = 0;
+    qs.forEach((q, n) => {
+      body.append(h('p', { class: 'question' }, (qs.length > 1 ? `${n + 1}. ` : '') + q.q));
+      const opts = h('div', { class: 'opts' }); const why = h('p', { class: 'why', hidden: true });
+      q.options.forEach((o, k) => {
+        opts.append(h('button', {
+          class: 'opt', onclick: (ev) => {
+            const ok = k === q.answer;
+            for (const b of opts.children) b.classList.remove('bad');
+            ev.currentTarget.classList.add(ok ? 'good' : 'bad');
+            why.hidden = false;
+            why.innerHTML = ok ? `<b>Correct.</b> ${q.why}` : 'Not quite. Try the experiment again and have another go.';
+            if (ok) { for (const b of opts.children) b.disabled = true; if (++right === qs.length) markDone(L.id, true); }
+          },
+        }, `<span class="k">${'ABCD'[k]}</span><span>${o}</span>`));
+      });
+      body.append(opts, why);
     });
-    body.append(opts, why);
   }
 }
 

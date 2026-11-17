@@ -2,3 +2,4 @@ tools/shots/
 dist/
 node_modules/
 tools/build-artifact.js
+tools/BOOK_BRIEF.md

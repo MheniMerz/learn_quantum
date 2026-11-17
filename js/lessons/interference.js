@@ -15,6 +15,18 @@ export default {
       { icon: 'eye', text: 'Watch which arm the photon takes and the interference vanishes.' },
     ],
   },
+  deeper: `
+    <p>Start with a pinball machine for a single electron, played in the dark. The ball can bounce left or right at the first peg, and two routes then lead to the same prize slot. A real ball reaches that slot half the time, because the chances of the two routes add: ¼ + ¼ = ½. The electron reaches it every time.</p>
+    <h4>Tweaking the machine</h4>
+    <p>Nudge one peg by a tiny distance and the electron now never goes to that slot, and always goes to the other one. Nudge it twice as far and the first result returns. A pinball would not notice either change. Now put a brick in one route. Each slot then gets 25%. Take the brick away and one slot drops from 25% to zero, even though a route to it has been added. The routes do not simply add their chances.</p>
+    <h4>Asking which way</h4>
+    <p>Mount the pegs on light springs, so that the electron sets one of them vibrating. The vibration dies away as heat, and one spring ends up slightly warmer. The result is ordinary: 50% for each slot, just like the ball. What matters is that a lasting trace of the route exists. Nobody has to read it. A trace of this kind counts as a measurement, and it rules out one of the routes.</p>
+    <h4>No answer to the question</h4>
+    <p>With no trace, the journey cannot be cut into observed steps. Physicists call such a process unitary. It is wrong to say the electron took the left route, wrong to say it took the right, and wrong to say it took both. If you look, you find it on one route only. Quantum theory deals with possibilities between the start and the detection, and with probabilities for what you see at the ends.</p>
+    <h4>Adding arrows</h4>
+    <p>Draw each possibility as an arrow. The arrows add, tip to tail, and the squared length of the result gives the probability. Two arrows of equal length pointing the same way make a long arrow. Opposite arrows cancel completely. Changing a path length by half a cycle turns one arrow round, which flips the outcome. For an electron moving at 100 metres per second the change is a few micrometres, which is why such experiments are hard.</p>
+    <h4>What it is used for</h4>
+    <p>In this lesson the beam splitters and the phase shifter do exactly this to a photon, and the knob sets which detector fires. Molecules with 60 carbon atoms have shown the same effect. Interferometers like this are also the basis of photonic quantum chips. Any eavesdropper who records which path a photon took destroys the interference, which is the idea behind quantum key distribution.</p>`,
   math: `
     <p>Call the two arms |0⟩ and |1⟩. The first splitter is a Hadamard gate, the phase shifter adds a phase φ to one arm, and the second splitter is another Hadamard:</p>
     <div class="eq">|0⟩ → (|0⟩ + |1⟩)/√2 → (|0⟩ + e<sup>iφ</sup>|1⟩)/√2</div>
@@ -32,18 +44,29 @@ export default {
     ],
     note: 'Photonic quantum chips use thousands of tiny Mach–Zehnder interferometers as programmable gates, with the phase set by a heater on one arm.',
   },
-  quiz: {
+  quiz: [{
     q: 'The phase is set to φ = 180° and nobody watches the path. You send 100 photons. Where do they land?',
     options: ['All 100 in D0', 'All 100 in D1', 'About 50 in each', 'About 50 are lost'],
     answer: 1,
     why: 'P(D0) = cos²(90°) = 0, so the two paths cancel at D0. P(D1) = sin²(90°) = 1, so every photon arrives at D1.',
-  },
+  }, {
+    q: 'With the phase at 0° every photon reaches D0. You now block one arm. Out of 100 photons, about how many reach D0?',
+    options: ['0', '25', '50', '100'],
+    answer: 1,
+    why: 'Half of the photons are absorbed by the block. The survivors are no longer in a superposition of two routes, so they split 50/50 at the second splitter, giving about 25 at each detector.',
+  }, {
+    q: 'A very light spring on one arm warms slightly when a photon passes it. Nobody ever reads the spring. What happens to the interference?',
+    options: ['It stays, because nobody looked', 'It disappears, because a lasting record of the path now exists', 'It becomes stronger', 'It shifts by 90°'],
+    answer: 1,
+    why: 'A permanent trace of the route is a measurement, whether or not anyone reads it. The two routes can no longer combine, and each detector gets half of the photons.',
+  }],
   terms: [
     ['Interference', 'Amplitudes from different paths add before they are squared, so they can reinforce or cancel each other.'],
     ['Beam splitter', 'A partly reflecting piece of glass. A single photon leaves it in a superposition of both outputs.'],
     ['Phase shifter', 'A part that delays one path by a fraction of a wavelength, shifting the phase of its amplitude by φ.'],
     ['Which-path information', 'A record of the route a photon took. Even an unread record destroys the interference.'],
     ['Mach–Zehnder interferometer', 'Two beam splitters joined by two arms. With one qubit it is the circuit H, phase, H.'],
+    ['Unitary process', 'A change that happens as one whole, with no lasting record of any step in between. Only possibilities exist in the middle, and their amplitudes combine.'],
   ],
   code: `
 from qiskit import QuantumCircuit
