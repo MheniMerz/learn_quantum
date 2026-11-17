@@ -76,11 +76,15 @@
   </main>
 
   <aside class="panel">
-    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="infohead">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <button id="btn-max-info" class="sq sm maxbtn" aria-pressed="false" aria-label="Expand the lesson notes" title="Expand" data-ico="expand" data-size="16"></button>
+    </div>
     <div class="card tabcard"><div id="tabbody" class="tabbody"></div></div>
     <div class="tryhead">
       <h3>Try it yourself</h3>
       <div>
+        <button id="btn-max-try" class="sq maxbtn" aria-pressed="false" aria-label="Expand Try it yourself" title="Expand" data-ico="expand" data-size="18"></button>
         <button id="btn-copy" class="sq" aria-label="Copy code" data-ico="copy" data-size="18"></button>
         <button id="btn-run" class="sq run" aria-label="Run experiment" data-ico="play" data-size="18"></button>
       </div>

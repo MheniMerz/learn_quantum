@@ -391,6 +391,23 @@ function showSheet(name) {
   }
 }
 
+/* ---------- maximise one of the two right-hand cards ---------- */
+// which: 'info' (lesson notes) or 'try' (Try it yourself). Pressing the same one again restores the split.
+const MAX_LABELS = { info: 'the lesson notes', try: 'Try it yourself' };
+function setMax(which) {
+  state.max = state.max === which ? null : which;
+  const panel = $('.panel');
+  panel.classList.toggle('max-info', state.max === 'info');
+  panel.classList.toggle('max-try', state.max === 'try');
+  for (const id of ['info', 'try']) {
+    const b = $('#btn-max-' + id), on = state.max === id;
+    b.innerHTML = icon(on ? 'shrink' : 'expand', id === 'info' ? 16 : 18);
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', (on ? 'Restore ' : 'Expand ') + MAX_LABELS[id]);
+    b.title = on ? 'Restore' : 'Expand';
+  }
+}
+
 /* ---------- input ---------- */
 function bindInput() {
   let drag = null; const pts = new Map(); let pinch = 0;
@@ -418,7 +435,7 @@ function bindInput() {
     if (k === 'q') stage.rotate(-1); else if (k === 'e') stage.rotate(1);
     else if (k === '+' || k === '=') stage.zoomBy(1.15); else if (k === '-') stage.zoomBy(1 / 1.15);
     else if ('wasd'.includes(k) && k.length === 1) state.keys.add(k);
-    else if (k === 'escape') showSheet(null);
+    else if (k === 'escape') { if (!$('#sheet').hidden) showSheet(null); else if (state.max) setMax(state.max); }
   });
   window.addEventListener('keyup', (e) => state.keys.delete(e.key.toLowerCase()));
   window.addEventListener('blur', () => state.keys.clear());
@@ -431,6 +448,8 @@ function bindInput() {
   $('#btn-circuit').onclick = () => { state.settings.circuit = !state.settings.circuit; store.set('settings', state.settings); redrawCircuit(); };
   $('#circuit-close').onclick = () => { state.settings.circuit = false; store.set('settings', state.settings); redrawCircuit(); };
   $('#btn-run').onclick = run;
+  $('#btn-max-info').onclick = () => setMax('info');
+  $('#btn-max-try').onclick = () => setMax('try');
   $('#btn-copy').onclick = async () => {
     const txt = (state.lessons[state.idx].code || '').trim(); const b = $('#btn-copy');
     try { await navigator.clipboard.writeText(txt); b.innerHTML = icon('check', 18); }
