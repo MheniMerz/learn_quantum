@@ -166,7 +166,7 @@ print(clicks, energy)
     // labels that swap with the chosen field
     const lab = (t, x, y, z, col) => { const l = kit.label(t, 0.5, { bg: '#fffaf2', border: col }); l.position.set(x, y, z); l.visible = false; root.add(l); return l; };
     const fieldLab = { light: lab('ELECTROMAGNETIC FIELD', -0.6, 1.9, -3.6, '#f5b83d'), electron: lab('ELECTRON FIELD', -0.6, 1.9, -3.6, '#2f6fde') };
-    const detLab = { light: lab('PHOTODETECTORS', 4.4, 1.5, -3.3, '#e5484d'), electron: lab('ELECTRON DETECTORS', 4.4, 1.5, -3.3, '#e5484d') };
+    const detLab = { light: lab('PHOTODETECTORS', 2.4, 1.4, -3.6, '#e5484d'), electron: lab('ELECTRON DETECTORS', 2.4, 1.4, -3.6, '#e5484d') };
     const showLabels = () => { for (const k of ['light', 'electron']) { fieldLab[k].visible = detLab[k].visible = st.field === k; } };
     showLabels();
 
