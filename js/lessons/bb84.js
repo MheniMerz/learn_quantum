@@ -14,6 +14,18 @@ export default {
       { icon: 'shield', text: 'No Eve: 0% errors. With Eve: about 25%. Above 11% they throw the key away.' },
     ],
   },
+  deeper: `
+    <p>Encryption scrambles a message with a key. Schemes built on a fixed replacement rule have always been broken in the end, because a clever opponent can find a shortcut that the designers missed. One method is provably unbreakable, the one-time pad. Each message bit is flipped wherever the matching key bit is 1. The key must be random, as long as the message, and never reused. The hard part is delivering such a key without anyone copying it on the way.</p>
+    <h4>Photons as a courier</h4>
+    <p>Alice sends one photon for each key bit. For each photon she picks a random bit and one of two schemes: vertical and horizontal, or the two diagonals. Within a scheme the two polarisations stand for 0 and 1. Bob does not know her scheme, so he picks one at random for every photon. If his choice matches hers, he reads her bit with certainty. If not, his result is a coin toss.</p>
+    <h4>Sifting</h4>
+    <p>When all the photons have arrived, they announce their schemes in public and keep the bit values secret. Cases with different schemes are dropped, about half of them. The rest agree perfectly. For a key of 5000 bits, Alice needs to send roughly 10,000 photons.</p>
+    <h4>Why Eve is caught</h4>
+    <p>Eve does not know the scheme either. She guesses, measures, and sends a fresh photon on to Bob. When her guess is right, nothing shows. When it is wrong, the photon she forwards is prepared in the wrong scheme, and if Bob then uses Alice’s scheme he gets the wrong bit half the time. Overall about a quarter of the sifted bits disagree. She cannot copy each photon and measure only the copy, because an unknown quantum state cannot be copied. Alice and Bob compare a random sample of the sifted bits in public. If they all agree they use the remainder. If many differ, they throw the whole key away and try again.</p>
+    <h4>Real links</h4>
+    <p>Real hardware is noisy, and Eve might tap only a few photons to stay hidden. Two steps from probability theory handle this. Error correction removes the disagreements. Privacy amplification combines groups of bits into a shorter key, so that whatever Eve learned about the originals tells her almost nothing about the new one. The price is that Alice sends many more photons than the final key has bits.</p>
+    <h4>Where it stands</h4>
+    <p>The security rests on the physics of single photons rather than on a guess about how clever an opponent is. Demonstrations include about a million secret bits per second over 20 km of fibre and keys sent over about 300 km of fibre, and satellites have carried keys too. Companies sell systems, and banks have run trials.</p>`,
   math: `
     <p>Each photon carries one of four states. Bit 0 and bit 1 are sent in one of two bases:</p>
     <div class="eq">+ basis: 0° = 0, 90° = 1 &nbsp;&nbsp; × basis: 45° = 0, 135° = 1</div>
@@ -34,12 +46,22 @@ export default {
     ],
     note: 'Fibre QKD links work over hundreds of kilometres, and the Micius satellite shared keys across 1200 km in 2017. The key is then used with a one-time pad or to seed an encryption scheme such as AES.',
   },
-  quiz: {
+  quiz: [{
     q: 'Why can Eve not simply copy each photon, keep the copy and forward the original?',
     options: ['Copies need too much energy', 'The no-cloning theorem: an unknown quantum state cannot be copied perfectly', 'Photons travel too fast to copy', 'Optical fibre blocks any tap'],
     answer: 1,
     why: 'No device can make a perfect copy of an unknown quantum state. Eve has to measure the photon itself, and measuring in the wrong basis changes it.',
-  },
+  }, {
+    q: 'Alice sends 1000 photons, and Alice and Bob each choose their basis at random. With no eavesdropper, about how many bits are left after sifting?',
+    options: ['250', '500', '750', '1000'],
+    answer: 1,
+    why: 'Their bases match with probability ½, so about half of the photons are kept. Those bits agree, and the other half are dropped.',
+  }, {
+    q: 'Alice and Bob announce their bases in public. Why does this not give the key away?',
+    options: ['Eve cannot hear public messages', 'They announce the bases after the photons have been measured, and a basis says nothing about the bit value', 'The announcement is encrypted', 'Eve already knows the bases'],
+    answer: 1,
+    why: 'A basis is not a bit. Eve could only learn a bit by measuring the photon itself, and she had to guess the basis before it was announced. The bases only tell everyone which photons to keep.',
+  }],
   terms: [
     ['BB84', 'The first quantum key distribution protocol, proposed by Bennett and Brassard in 1984.'],
     ['Basis', 'A pair of perpendicular polarisation directions used to encode or read a bit. BB84 uses + and ×.'],
@@ -47,6 +69,8 @@ export default {
     ['QBER', 'Quantum bit error rate: the share of sifted bits where Alice and Bob disagree.'],
     ['No-cloning theorem', 'A law of quantum mechanics: an unknown quantum state cannot be copied exactly.'],
     ['One-time pad', 'Encryption with a random key as long as the message, used once. It is unbreakable if the key stays secret.'],
+    ['Key distribution', 'Sharing a secret key between two people over a channel that others may be able to listen to.'],
+    ['Privacy amplification', 'Combining groups of key bits into a shorter key, so that anything Eve learned about the old bits tells her almost nothing about the new ones.'],
   ],
   code: `
 from qiskit import QuantumCircuit

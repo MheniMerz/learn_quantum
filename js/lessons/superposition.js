@@ -14,6 +14,20 @@ export default {
       { icon: 'wave', text: 'Two H gates in a row: the answer is always 0. The two paths interfere.' },
     ],
   },
+  deeper: `
+    <p>Two earlier experiments share a pattern. A diagonal photon entering a crystal that sorts vertical from horizontal has a vertical possibility and a horizontal possibility. An electron with two open routes has a route A possibility and a route B possibility. In both cases the two possibilities exclude each other. If you measured partway through, you would find one, never both. Without that measurement, the state is called a superposition.</p>
+    <h4>A state drawn as an arrow</h4>
+    <p>Draw the state as an arrow of length 1. Draw the two exclusive outcomes at right angles. The arrow’s shadows along them, of lengths a and b, are the two possibilities. Pythagoras gives a² + b² = 1, and the Born rule says the squares are the probabilities. An arrow halfway between the outcomes has shadows of 0.707 each, which gives 50% and 50%. An arrow tilted towards A has a longer shadow on A and a higher chance of A.</p>
+    <h4>Combine possibilities, then square</h4>
+    <p>A classical object that can reach an outcome by two routes has the chances of the routes added. A quantum object has its possibility arrows added, tip to tail, and only then is the length squared. Because arrows can point in opposite directions, they can cancel. That is why a second Hadamard gate returns the qubit to |0⟩: the two routes to |1⟩ point opposite ways and vanish. If anything records the qubit between the gates, the process is no longer one whole. The chances add as for a coin, and the second gate gives a fair flip.</p>
+    <h4>What a superposition is not</h4>
+    <ul>
+    <li>It is not a qubit in two places at once. A measurement always finds one result.</li>
+    <li>It is not simply ignorance. The qubit is not secretly 0 or 1 with a coin toss hidden from you.</li>
+    <li>It does not apply to everyday objects. A coin cannot be in a blend of heads and tails, because it is large and constantly interacts with its surroundings.</li>
+    </ul>
+    <h4>What the state tells you</h4>
+    <p>The quantum state holds everything that can be known about the object. It does not hand you the outcome of every measurement, as a classical state would. It gives the probabilities for each outcome of any measurement you choose. That is why the histogram in this lesson matters. One shot gives a plain 0 or 1, and only many shots on identically prepared qubits show the odds that the state contains.</p>`,
   math: `
     <p>The Hadamard gate is a 2 × 2 matrix. Acting on |0⟩ it gives an equal blend:</p>
     <div class="eq">H|0⟩ = (|0⟩ + |1⟩) / √2 = |+⟩</div>
@@ -32,7 +46,7 @@ export default {
     ],
     note: 'On real chips the counts are never perfect. A real Hadamard gate is about 99.9% accurate, so a long run of 0, 1 results is a quick health check for a machine.',
   },
-  quiz: {
+  quiz: [{
     q: 'You send a qubit through H, then through a second H, and read it. What do you get, and why?',
     options: [
       'Random 0 or 1, because every H randomises the qubit',
@@ -42,13 +56,25 @@ export default {
     ],
     answer: 2,
     why: 'H applied twice does nothing overall. The two routes to |1⟩ have opposite signs and cancel, so |0⟩ is certain. That cancelling is interference.',
-  },
+  }, {
+    q: 'A state arrow has shadows of length 0.6 along outcome A and 0.8 along outcome B. What are the probabilities of A and B?',
+    options: ['60% and 80%', '36% and 64%', '50% and 50%', '6% and 8%'],
+    answer: 1,
+    why: 'The Born rule squares the lengths: 0.6² = 0.36 and 0.8² = 0.64. They add to 1, as the 3-4-5 right triangle requires.',
+  }, {
+    q: 'A qubit starts in |0⟩. You apply H, measure it and note the result, then apply a second H and measure again. What do you see over many runs?',
+    options: ['Always 0', 'Always 1', 'About half 0 and half 1', 'Alternating 0 and 1'],
+    answer: 2,
+    why: 'The first measurement leaves a record, so the two routes can no longer cancel. The qubit is |0⟩ or |1⟩ at random, and the second H turns either into a fair coin flip.',
+  }],
   terms: [
     ['Superposition', 'A state that is a blend of |0⟩ and |1⟩, with an amplitude for each.'],
     ['Hadamard gate', 'A gate that turns |0⟩ into |+⟩ and |1⟩ into |−⟩. Applied twice it does nothing.'],
     ['Shot', 'One run of a quantum circuit from start to measurement. Real experiments use many shots.'],
     ['Measurement', 'Reading a qubit. The result is a plain 0 or 1, and the state collapses to match.'],
     ['Interference', 'Amplitudes adding up or cancelling, like waves. It is what makes quantum circuits useful.'],
+    ['Quantum state', 'Everything that can be known about a quantum object. It gives the probabilities of the outcomes of any measurement you choose, not the outcomes themselves.'],
+    ['State arrow', 'An arrow of length 1 whose shadows along two exclusive outcomes are their possibilities. The square of a shadow is the probability of that outcome.'],
   ],
   code: `
 from qiskit import QuantumCircuit

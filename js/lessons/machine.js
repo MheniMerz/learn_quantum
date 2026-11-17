@@ -14,6 +14,22 @@ export default {
       { icon: 'thermo', text: 'Heat is the enemy: it would randomly flip the qubits and scramble the answer.' },
     ],
   },
+  deeper: `
+    <p>The idea of a quantum computer began in 1981 with Richard Feynman. The equations that describe many interacting quantum objects cannot be solved exactly on an ordinary computer. A molecule with 500 electrons already has about 10<sup>150</sup> possible combinations to track, more than there are particles in the universe. His answer was to fight quantum with quantum: use controllable qubits to imitate the molecule. To check the result, make the molecule that the simulation recommends and test it in the lab.</p>
+    <h4>Why it is so hard</h4>
+    <p>A computation only works if every qubit stays in exactly the intended superposition for the whole run. The states |+⟩ and |−⟩ give the same odds when read as 0 or 1, but they are different states, and a tiny timing slip between the two parts of a photon’s state can turn one into the other. Any stray disturbance, which physicists call noise, can spoil the answer.</p>
+    <h4>Heat and isolation</h4>
+    <p>Jiggling atoms kick qubits. A gate made of a single phosphorus atom in silicon works only when the crystal is cooled to extreme cold, because heat makes the electron’s wave leak out of its channel. This is why the chip in this lesson sits at the bottom of a fridge, far colder than outer space, and why such machines will not be desktop computers.</p>
+    <h4>Fixing errors</h4>
+    <p>Qubits cannot be copied, so errors are caught another way. Extra qubits are entangled with the working ones in a known pattern. Measuring only the extra ones reveals whether an error has happened, without reading the working qubits. The error is then undone. The catch is that every extra qubit must also be controlled almost perfectly, so machines become more complex.</p>
+    <h4>Prospects</h4>
+    <p>Small quantum processors exist, and their results agree with theory. The challenge is engineering rather than new physics. The goal is a scalable machine, one where doubling the number of qubits makes the task only about twice as hard, not exponentially harder.</p>
+    <h4>Different platforms</h4>
+    <ul>
+    <li>Superconducting circuits, as shown here.</li>
+    <li>Single ions held in a vacuum by electric and magnetic fields.</li>
+    <li>Single phosphorus atoms in silicon. The magnet of each nucleus points up for 1 and down for 0. A magnetic pulse turns it, and neighbouring atoms can be made to push on each other, which gives the two-qubit flip.</li>
+    </ul>`,
   math: `
     <p>A qubit has two energy levels. For a qubit that works at frequency f, the gap between them is:</p>
     <div class="eq">E = h f = (6.63×10<sup>−34</sup> J·s) × (5×10<sup>9</sup> Hz) ≈ 3.3×10<sup>−24</sup> J</div>
@@ -32,7 +48,7 @@ export default {
     ],
     note: 'Superconducting chips need a fridge. Trapped ions and neutral atoms are held in vacuum chambers and cooled by lasers, photons need no cooling at all, and spin qubits in silicon also run at millikelvin temperatures.',
   },
-  quiz: {
+  quiz: [{
     q: 'Why is the qubit chip cooled below the temperature of outer space (2.7 K)?',
     options: [
       'Cold qubits compute faster',
@@ -42,7 +58,17 @@ export default {
     ],
     answer: 1,
     why: 'The qubit’s energy gap is tiny. If the surroundings carry about that much heat energy, they keep kicking the qubit between 0 and 1 and destroy the calculation.',
-  },
+  }, {
+    q: 'Why does a quantum computer use extra qubits for error correction?',
+    options: ['They make the machine faster', 'They are entangled with the working qubits and show when an error happened, without reading the working qubits', 'They cool the chip', 'They store copies of the data qubits'],
+    answer: 1,
+    why: 'A qubit cannot be copied, so errors are spotted indirectly. Measuring the extra entangled qubits reveals an error and leaves the working qubits undisturbed.',
+  }, {
+    q: 'A molecule has 500 electrons, and each can be treated as having two states. About how many amplitudes describe the exact state of all of them?',
+    options: ['500', 'About 250,000', 'About 10^150', 'About one million'],
+    answer: 2,
+    why: 'Each added electron doubles the count, giving 2^500, which is about 10^150. No ordinary memory could hold that many numbers, but 500 good qubits could imitate the molecule.',
+  }],
   terms: [
     ['Dilution refrigerator', 'A fridge that mixes two kinds of helium to reach about 10 millikelvin, far colder than outer space.'],
     ['Mixing chamber', 'The coldest plate of the fridge, where the helium isotopes mix. The qubit chip is attached to it.'],
@@ -50,6 +76,9 @@ export default {
     ['Attenuator', 'A small part on a cable that weakens a signal, so that warm electrical noise does not reach the chip.'],
     ['QPU', 'Quantum processing unit: the chip that holds the qubits.'],
     ['Coherence time', 'How long a qubit keeps its quantum state before the surroundings spoil it.'],
+    ['Quantum error correction', 'Using extra qubits, entangled with the working ones, to detect and fix errors without reading the working qubits.'],
+    ['Scalable', 'A design is scalable if adding more qubits makes it only a little harder to build, not exponentially harder.'],
+    ['Quantum simulation', 'Using a controllable quantum system to imitate another one, such as a molecule, that is too complex for ordinary computers.'],
   ],
   code: `
 from qiskit import QuantumCircuit

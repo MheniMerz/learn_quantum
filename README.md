@@ -1,6 +1,6 @@
 # Learn Quantum
 
-Interactive 3D lessons on quantum computing and quantum networking. Static site, no build step:
+Twenty-five interactive 3D lessons in four tracks: quantum physics, quantum computing, quantum networking and quantum sensing. Static site, no build step:
 vanilla ES modules, three.js (vendored in `vendor/`), fonts in `fonts/`.
 
 ## Run it

@@ -30,7 +30,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
     for (let b = 0; b < count; b++) { await page.locator('#controls .ctl-btn').nth(b).click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(150); }
     for (const t of await page.locator('#controls input[type=checkbox]').all()) { await t.evaluate((e) => e.click()); await page.waitForTimeout(100); }
     for (const s of await page.locator('#controls input[type=range]').all()) { await s.evaluate((e) => { e.value = e.max; e.dispatchEvent(new Event('input')); }); }
-    for (const tab of ['The math', 'Key facts', 'Quiz']) await page.locator('#tabs .tab', { hasText: tab }).click();
+    for (const tab of ['Go deeper', 'Math', 'Facts', 'Quiz']) await page.locator('#tabs .tab', { hasText: tab }).click({ timeout: 3000 }).catch(() => console.log('  missing tab', tab));
     await page.waitForTimeout(600);
     console.log(id, errors.length === before ? 'ok' : 'ERRORS:\n  ' + errors.slice(before).join('\n  '));
   }

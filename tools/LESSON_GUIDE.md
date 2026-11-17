@@ -12,13 +12,15 @@ export default {
   id: 'bb84',                 // must equal the file name
   title: 'Share a secret key',// sentence case
   short: 'Share a key',       // <= 18 characters, shown on the lesson strip
-  track: 'computing' | 'networking',
+  track: 'physics' | 'computing' | 'networking' | 'sensing',
   kicker: 'BB84 key exchange',// heading of the Overview tab
   blurb: '...',               // one sentence for the lesson grid
   overview: { text: '2-4 sentences', bullets: [{ icon, text }, x3] },
+  deeper: `html`,             // "Go deeper" tab: 5-8 short paragraphs (<p>, <h4> subheads, <ul>) that teach the idea properly:
+                              // the experiment, what is surprising, the principle, where it is used. 300-450 words.
   math: `html`,               // <p>, <div class="eq">formula</div>, <ul>, <code>. Unicode maths, <sup>/<sub>. 3-5 short blocks.
   facts: { rows: [['Label', 'value'], x4-6], note: 'one or two sentences about real hardware / real deployments' },
-  quiz: { q, options: [4 strings], answer: index, why: 'one or two sentences' },
+  quiz: [ { q, options: [4 strings], answer: index, why: 'one or two sentences' }, x2-3 ],  // array of questions
   terms: [['Term', 'One-sentence definition.'], x3-6],   // feeds the glossary
   code: `...`,                // Qiskit-style Python, 8-16 lines, illustrative, matches what Run does
   circuit: { wires, ops },    // optional corner diagram, see js/circuit.js header for the op format

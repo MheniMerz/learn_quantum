@@ -18,6 +18,22 @@ export default {
       { icon: 'shuffle', text: 'Order matters: H then Z is not the same as Z then H.' },
     ],
   },
+  deeper: `
+    <p>An ordinary logic gate throws information away. An AND gate takes in two bits and gives out one, and an output of 0 could have come from three different inputs. XOR has the same problem. Look at the output and you cannot work out what went in, so these gates are not reversible.</p>
+    <h4>Gates that can be undone</h4>
+    <p>A quantum gate has to be a unitary process, one that leaves no record of any value inside it. That forces two rules. The gate must be reversible, so the input can always be recovered from the output. It must also give out as many qubits as it takes in. On the Bloch sphere a single-qubit gate is a rotation, and the opposite rotation undoes it. This is why H followed by H changes nothing.</p>
+    <h4>Two kinds are enough</h4>
+    <p>Theorists have shown that two kinds of gate are enough to build any computation on qubits.</p>
+    <ul>
+    <li>A one-qubit gate that turns a definite state into an equal blend, such as H. For a photon this can be a crystal that turns the polarisation by 45°. For the magnet of an atomic nucleus it is a short magnetic pulse.</li>
+    <li>A two-qubit gate that flips one qubit, the target, when the other, the control, is 1. This is CNOT. Unlike classical XOR it passes the control through unchanged, and that makes it reversible.</li>
+    </ul>
+    <h4>What CNOT does to a blend</h4>
+    <p>If the control is plainly |0⟩ or |1⟩, CNOT behaves like a classical gate. Now put the control in (|0⟩ + |1⟩)/√2 and the target in |0⟩. The |0⟩ possibility leaves the target alone and the |1⟩ possibility flips it. Both possibilities survive, and the output is (|00⟩ + |11⟩)/√2. Neither qubit has a state of its own any more. This is entanglement, made by one H and one CNOT. The same kind of correlation is used to test whether nature can be explained by hidden values.</p>
+    <h4>Phase gates and order</h4>
+    <p>Z, S and T change only phase, which one measurement cannot see. A later H turns the phase into a difference in probabilities, as in H Z H = X. Swapping the order of two gates usually gives a different result, so the order of the keys you press matters.</p>
+    <h4>Different hardware, same gates</h4>
+    <p>The set of gates is the same whatever the qubits are made of. In one design, nuclei of single phosphorus atoms in silicon hold the qubits, with magnet up for 1 and down for 0. A pulse of magnetic field rotates one qubit, and two neighbouring atoms can be made to push on each other, giving a CNOT.</p>`,
   math: `
     <p>Every single-qubit gate is a rotation of the sphere. Written as 2 × 2 matrices acting on (α, β):</p>
     <div class="eq">${mat(0, 1, 1, 0, 'X = ')} &nbsp;&nbsp; ${mat(1, 0, 0, '−1', 'Z = ')}</div>
@@ -35,18 +51,30 @@ export default {
     ],
     note: 'On superconducting chips an X or H gate is a ~20 to 50 ns microwave pulse. Z, S and T turns are even cheaper: the control software just shifts the reference phase, so they cost no time at all.',
   },
-  quiz: {
+  quiz: [{
     q: 'A qubit starts in |0⟩. You apply H, then Z, then H. Where does the arrow end up?',
     options: ['|0⟩ at the top', '|1⟩ at the bottom', '|+⟩ on the equator', '|−⟩ on the equator'],
     answer: 1,
     why: 'H lifts the arrow to |+⟩ on the x axis. Z turns it half way round z to |−⟩. The second H drops it to the south pole, |1⟩. So H Z H acts like X.',
-  },
+  }, {
+    q: 'Why can an ordinary AND gate not be used as a quantum gate?',
+    options: ['It is too slow', 'It has two inputs and one output, so it discards information and cannot be reversed', 'It only works on |0⟩', 'It needs to be cooled'],
+    answer: 1,
+    why: 'A quantum gate is unitary, so it must be reversible and give out as many qubits as go in. AND loses information: an output of 0 could come from three different inputs.',
+  }, {
+    q: 'A CNOT has its control in (|0⟩ + |1⟩)/√2 and its target in |0⟩. What state comes out?',
+    options: ['|00⟩', '|11⟩', '(|00⟩ + |11⟩)/√2, an entangled state', '(|00⟩ + |01⟩)/√2'],
+    answer: 2,
+    why: 'Where the control is |0⟩ the target stays 0, and where the control is |1⟩ the target flips to 1. Both possibilities remain, and the two qubits are entangled.',
+  }],
   terms: [
     ['Quantum gate', 'An operation on a qubit. It is reversible and, on the Bloch sphere, a rotation.'],
     ['Pauli gates', 'X, Y and Z: half turns about the x, y and z axes. X is the quantum NOT.'],
     ['Hadamard gate', 'H: a half turn about the axis between x and z. It swaps |0⟩ with |+⟩ and |1⟩ with |−⟩.'],
     ['Phase gates', 'S and T: turns about the z axis by 90° and 45°. They change the phase but not P(0) or P(1).'],
     ['Rotation axis', 'The line through the sphere’s centre that a gate turns the arrow around.'],
+    ['Universal gate set', 'A small collection of gates that can be combined to make any computation. A blend-making one-qubit gate and CNOT are enough for qubits.'],
+    ['Control and target', 'In a CNOT, the control qubit decides whether the target qubit is flipped. The control passes through unchanged.'],
   ],
   code: `
 from qiskit import QuantumCircuit

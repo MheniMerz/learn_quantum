@@ -14,6 +14,21 @@ export default {
       { icon: 'eye', text: 'Alice’s original is destroyed by the measurement. The state moves, it is not copied.' },
     ],
   },
+  deeper: `
+    <p>Teleportation in physics means moving a quantum state from one object to another, not moving matter. It is also more than passing on knowledge. If you know the state perfectly, you can phone a friend and describe it, and the friend can prepare a fresh photon in that state. The hard case is an unknown state. You cannot copy it, and you cannot find it out by measuring the single object you hold. So you do not have the instructions to send.</p>
+    <h4>The ingredients</h4>
+    <p>Alice has the message qubit. She and Bob also share an entangled pair, made at a source and split between them beforehand. The delivery can take as long as it likes, as long as it is finished before the teleportation. They also need an ordinary channel such as a telephone or a radio link.</p>
+    <h4>The steps</h4>
+    <ul>
+    <li>Alice lets the message qubit interact with her half of the pair in an entangling gate. All three qubits are now entangled, and Bob has learned nothing.</li>
+    <li>Alice measures her two qubits. There are four possible outcomes, all equally likely. For each one, quantum theory says exactly how Bob’s qubit is related to the message.</li>
+    <li>Alice tells Bob which outcome she saw, which takes two ordinary bits. Bob applies the matching fix, a flip, a phase flip, both or neither. His qubit is now in the message state.</li>
+    </ul>
+    <h4>What to notice</h4>
+    <p>Nobody ever learns the state. Alice’s original is gone, because her measurement used it up, so the state has moved rather than been copied. No-cloning is respected.</p>
+    <p>The process is quick but not instant. Before the two bits arrive, Bob’s qubit gives fair coin tosses whatever Alice does, and nothing about the message can be read from it. The bits travel no faster than light, so the message cannot arrive faster either.</p>
+    <h4>What it is for</h4>
+    <p>Teleportation was first shown with single photons in the 1990s. Later experiments used ions, atoms and superconducting circuits. It is a way to pass quantum information between distant quantum computers and across quantum networks. Teleporting a whole person would be hopeless. It would take an entangled pair for every atom, and an immense stream of data to send.</p>`,
   math: `
     <p>Alice holds the message |ψ⟩ = α|0⟩ + β|1⟩ and half of the pair |Φ⁺⟩ = (|00⟩ + |11⟩)/√2. Rewrite the three-qubit state in Alice’s Bell basis and it splits into four equal parts:</p>
     <div class="eq">|ψ⟩|Φ⁺⟩ = ½ Σ |m₀m₁⟩ ⊗ X<sup>m₁</sup> Z<sup>m₀</sup>|ψ⟩</div>
@@ -31,7 +46,7 @@ export default {
     ],
     note: 'Real teleportation has been done with photons, ions, atoms and superconducting circuits. It is a building block for quantum networks and for moving data between quantum computers.',
   },
-  quiz: {
+  quiz: [{
     q: 'Why can teleportation not be used to send messages faster than light?',
     options: [
       'The entangled pair is destroyed too quickly',
@@ -41,7 +56,17 @@ export default {
     ],
     answer: 1,
     why: 'Each of the four outcomes is equally likely, so Bob’s half looks random until he learns m₀ and m₁. Those two bits travel by ordinary means, so the state arrives no sooner than light could carry them.',
-  },
+  }, {
+    q: 'After her measurement, Alice sends Bob two ordinary bits. What are they for?',
+    options: ['They carry the state of the message qubit', 'They tell Bob which fix to apply to his qubit', 'They create the entangled pair', 'They check for an eavesdropper'],
+    answer: 1,
+    why: 'The four outcomes are equally likely, so the bits say nothing about the state. They only identify which of four known corrections Bob needs.',
+  }, {
+    q: 'Alice has teleported a qubit to Bob. What has happened to her original qubit?',
+    options: ['It is unchanged, so now both have copies', 'Its state has been destroyed by her measurement', 'It has travelled to Bob', 'It has become the entangled pair'],
+    answer: 1,
+    why: 'A qubit cannot be cloned, so the state is moved, not copied. Alice’s measurement leaves her qubits in a random result and the message state exists only at Bob’s end.',
+  }],
   terms: [
     ['Teleportation', 'Moving the state of one qubit to another place using an entangled pair and two classical bits. No matter travels and the original is destroyed.'],
     ['Entangled pair', 'Two qubits in a joint state such as (|00⟩ + |11⟩)/√2. Measuring one gives a random result that always agrees with the other.'],
@@ -49,6 +74,7 @@ export default {
     ['Classical bits', 'Ordinary 0s and 1s sent by cable, radio or light. Here they tell Bob which correction to apply.'],
     ['No-cloning', 'No machine can copy an unknown quantum state. Teleportation respects this because Alice’s copy is destroyed.'],
     ['Correction', 'The X and Z gates Bob applies, chosen by Alice’s two bits, to turn his qubit into the message.'],
+    ['Quantum information', 'Information held in the state of qubits. It cannot be copied, and one object cannot be measured to reveal it fully.'],
   ],
   code: `
 from qiskit import QuantumCircuit

@@ -15,6 +15,18 @@ export default {
       { icon: 'repeat', text: 'About (π/4)·√N rounds is best. More rounds push the odds back down.' },
     ],
   },
+  deeper: `
+    <p>Finding one item in an unsorted list of N has no shortcut for an ordinary computer. It must open drawers one by one, and on average about N/2 of them. Searching a huge tree of possibilities is the kind of job where a quantum computer could help, although the gain is smaller than for factoring. Lov Grover found the method in 1996.</p>
+    <h4>Start level</h4>
+    <p>Prepare every drawer with the same amplitude, 1/√N. Reading now picks a drawer at random, with chance 1/N for each. That is no better than guessing.</p>
+    <h4>Step 1: the oracle</h4>
+    <p>The oracle is a test that recognises the right drawer when it sees it. Applied to the whole blend, it flips the sign of the marked amplitude and leaves the others alone. Probabilities come from squares, so a reading would still give 1/N. The information is stored in a sign, which is a phase.</p>
+    <h4>Step 2: diffusion</h4>
+    <p>Now reflect every amplitude about the average of all of them. The marked amplitude is negative, so it lies far below the average and is thrown far above it. The others sit slightly above the average and drop a little. For N = 8 each amplitude starts at 0.354. After the oracle the average is 0.265. The marked amplitude becomes 0.884 and each of the others 0.177, so P(marked) = 0.884² = 78%. Amplitude has flowed from the wrong drawers into the right one, by interference.</p>
+    <h4>Repeat, then stop</h4>
+    <p>Each round turns the state by the same angle, from the even blend towards the marked drawer. About (π/4)·√N rounds bring it closest. For 8 drawers that is 2 rounds and 94.5%. A third round turns it past the target and the chance falls to 33%. You need to know roughly N and how many items are marked in order to stop at the right time.</p>
+    <h4>What it buys</h4>
+    <p>The number of steps falls from about N/2 to about √N. For a billion items that is about 25,000 rounds instead of 500 million guesses. This is a modest gain compared with the huge one for factoring, and most problems of interest to computer scientists are not known to get any faster. Grover’s method suits problems where an answer is easy to recognise but hard to find. Even then, the final reading gives only one answer, so the program has to steer the probabilities with interference, as in the circuits lesson.</p>`,
   math: `
     <p>With N = 8 items, start with equal amplitudes, then repeat oracle and diffusion:</p>
     <div class="eq">a<sub>i</sub> = 1/√8 &nbsp;→&nbsp; oracle: a<sub>marked</sub> → −a<sub>marked</sub> &nbsp;→&nbsp; diffusion: a<sub>i</sub> → 2·mean − a<sub>i</sub></div>
@@ -33,18 +45,30 @@ export default {
     ],
     note: 'The speed-up is quadratic, not exponential, but it helps with any problem that can be phrased as a search. For a billion items it means about 25,000 rounds instead of 500 million guesses.',
   },
-  quiz: {
+  quiz: [{
     q: 'You run Grover’s search on 8 items for 3 rounds instead of 2. What happens to the chance of finding the marked item?',
     options: ['It rises to nearly 100%', 'It stays at 94.5%', 'It drops to about 33%', 'It becomes exactly 0%'],
     answer: 2,
     why: 'Each round rotates the state by a fixed angle. After two rounds it points almost at the marked item, and a third round rotates it past, so P = sin²(7θ) ≈ 33%.',
-  },
+  }, {
+    q: 'In the 8-drawer search the oracle has just flipped the sign of the marked amplitude. You read the qubits now. What is the chance of finding the marked drawer?',
+    options: ['0%', '12.5%', '50%', '100%'],
+    answer: 1,
+    why: 'The probability is the amplitude squared, and squaring removes the sign. The sign flip only prepares the state for diffusion, so each drawer still has a 1 in 8 chance.',
+  }, {
+    q: 'About how many Grover rounds are best for a list of 1,000,000 items?',
+    options: ['1,000,000', '500,000', 'About 785', 'About 20'],
+    answer: 2,
+    why: 'The best number is about (π/4)·√N = 0.785 × 1000, so roughly 785 rounds. A classical search would need about 500,000 tries on average.',
+  }],
   terms: [
     ['Oracle', 'A step that recognises the marked item and flips the sign of its amplitude, without telling you which one it is.'],
     ['Diffusion', 'The step that reflects every amplitude about their mean. It turns a sign flip into a taller bar.'],
     ['Amplitude amplification', 'Repeating oracle and diffusion to grow the amplitude of the answer at the expense of the others.'],
     ['Grover round', 'One oracle followed by one diffusion. About (π/4)·√N rounds are best.'],
     ['Overshoot', 'Running too many rounds rotates the state past the answer, so the success chance falls again.'],
+    ['Unstructured search', 'Looking for one item in a collection with no order to exploit, so an ordinary computer must try items one at a time.'],
+    ['Quadratic speed-up', 'A gain where the number of steps falls from about N to about √N. Grover’s search has it, and it is far smaller than the gain for factoring.'],
   ],
   code: `
 from qiskit import QuantumCircuit

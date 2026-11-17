@@ -15,6 +15,18 @@ export default {
       { icon: 'check', text: 'Compare the two results afterwards and they always match (or always differ).' },
     ],
   },
+  deeper: `
+    <p>John Bell liked to point at a colleague who wore socks of two different colours. See one pink sock and you know the other is not pink. There is no mystery, because the socks were chosen before anyone looked. Two dancers who rehearse the same routine and then perform in different halls look correlated in the same way. In both cases there is a shared plan that was fixed in advance.</p>
+    <h4>The question</h4>
+    <p>In 1964 Bell asked whether every correlation between distant objects could be explained like this. The view that objects carry definite properties or instructions, and that nothing travels faster than light, is called local realism. He found a way to test it.</p>
+    <h4>An entangled pair</h4>
+    <p>Take two photons prepared as an entangled pair and send them to Alice and Bob. If both measure vertical against horizontal, their results match perfectly, either always agreeing or always differing, depending on which Bell state was made. The same is true if both measure along the diagonals. Alice’s photon alone is random: each polarisation is equally likely. If they use unlike measurements, there is no correlation at all. So far this is no more than socks can do.</p>
+    <h4>Beyond socks</h4>
+    <p>Now let each person choose between two settings at random. Combine the four possible correlations as three added and one subtracted, to get a number Q. For any plan fixed in advance, the average of Q cannot exceed 2. For an entangled pair with Alice using 0° and 45°, and Bob using 22.5° and 67.5°, quantum theory predicts about 2.8. Experiments from Clauser in 1972 and Aspect in 1982 onwards found values above 2. In 2015 three laboratories, in Boulder, Vienna and Delft, also closed the remaining loopholes.</p>
+    <h4>What entangled means</h4>
+    <p>The state of the pair can be known completely, so that one measurement on the pair has a certain result, while nothing definite is known about either photon alone. An entangled state is a complete description of the whole that cannot be split into complete descriptions of the parts.</p>
+    <h4>No message gets through</h4>
+    <p>Whatever Alice does, Bob alone sees fair coin tosses. The match shows up only when the two lists are compared, and that needs an ordinary message. Entanglement is a resource, like energy. It drives teleportation and quantum computing, and it is made by the same gate pair used in this lesson.</p>`,
   math: `
     <p>A Hadamard on A followed by a CNOT from A to B gives the Bell state:</p>
     <div class="eq">|00⟩ → (|0⟩ + |1⟩)|0⟩/√2 → |Φ⁺⟩ = (|00⟩ + |11⟩)/√2</div>
@@ -32,7 +44,7 @@ export default {
     ],
     note: 'Entangled pairs of photons, ions and superconducting qubits are made in labs every day. Entanglement is the resource behind quantum teleportation and quantum networks.',
   },
-  quiz: {
+  quiz: [{
     q: 'Alice and Bob share an entangled pair and are far apart. Can Alice use it to send Bob a message faster than light?',
     options: [
       'Yes, measuring A instantly sets B to a chosen value',
@@ -42,7 +54,17 @@ export default {
     ],
     answer: 2,
     why: 'Each side sees a random string of 0s and 1s, whatever the other does. The correlation only appears when the two lists are compared, and that needs a normal, slower-than-light message.',
-  },
+  }, {
+    q: 'A Bell test combines four correlations into one number Q. Any set of instructions agreed in advance keeps its average at or below 2. What do entangled photons give?',
+    options: ['At most 2', 'About 2.8, above the limit', 'Exactly 4', 'Exactly 0'],
+    answer: 1,
+    why: 'Quantum theory predicts 2√2 ≈ 2.8 for well-chosen angles, and experiments agree. So the correlations cannot be explained by plans fixed in advance.',
+  }, {
+    q: 'Alice measures her half of an entangled pair without knowing anything about Bob’s setting. What does she see?',
+    options: ['Always the polarisation the source made', 'A random result, with each outcome equally likely', 'A result that depends on Bob’s setting', 'Nothing, until Bob measures'],
+    answer: 1,
+    why: 'The pair as a whole has a definite state, but each half alone is completely random. The correlation only appears when the two lists of results are compared.',
+  }],
   terms: [
     ['Entanglement', 'A state of two or more qubits that cannot be written as a separate state for each qubit.'],
     ['Bell state', 'One of four maximally entangled two-qubit states: Φ⁺, Φ⁻, Ψ⁺ and Ψ⁻.'],

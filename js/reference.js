@@ -52,4 +52,25 @@ export const REFERENCE = `
 <tr><th>No-cloning theorem</th><td>An unknown quantum state cannot be copied, so quantum signals cannot be amplified.</td></tr>
 <tr><th>Grover speed-up</th><td>About (π/4)·√N steps to find one item among N.</td></tr>
 </table>
+
+<h4>Milestones</h4>
+<table class="facts">
+<tr><th>1900</th><td>Max Planck introduces a new constant of nature to explain the glow of hot bodies, and energy turns out to come in small steps.</td></tr>
+<tr><th>1905</th><td>Albert Einstein proposes that light is carried in packets of energy, later called photons.</td></tr>
+<tr><th>1924</th><td>Louis de Broglie suggests that matter, such as the electron, also behaves like a wave.</td></tr>
+<tr><th>1925</th><td>Werner Heisenberg, with Max Born and Pascual Jordan, builds the first complete form of quantum mechanics.</td></tr>
+<tr><th>1926</th><td>Erwin Schrödinger publishes his wave equation, and Born shows that the squared size of the wave gives probabilities.</td></tr>
+<tr><th>1935</th><td>Einstein, Podolsky and Rosen question whether quantum theory is complete, and Schrödinger gives the name entanglement to the strange links it allows.</td></tr>
+<tr><th>1964</th><td>John Bell proves that quantum theory predicts correlations that no pre-agreed set of instructions can match.</td></tr>
+<tr><th>1972</th><td>John Clauser carries out the first experimental test of Bell’s idea, with photon pairs.</td></tr>
+<tr><th>1981</th><td>Richard Feynman points out that quantum systems are hard to simulate and suggests a computer that works by quantum rules.</td></tr>
+<tr><th>1982</th><td>Alain Aspect and colleagues repeat the Bell test with measurement settings that change while the photons are in flight.</td></tr>
+<tr><th>1984</th><td>Charles Bennett and Gilles Brassard propose the BB84 way of sharing a secret key with single photons.</td></tr>
+<tr><th>1994</th><td>Peter Shor shows how a quantum computer could find the prime factors of large numbers quickly.</td></tr>
+<tr><th>1997</th><td>The first laboratory teleportations of a quantum state are reported.</td></tr>
+<tr><th>2015</th><td>Three laboratories, in Boulder, Vienna and Delft, run Bell tests that close the main loopholes at the same time.</td></tr>
+</table>
+
+<h4>Further reading</h4>
+<p>This course draws on Michael G. Raymer, <em>Quantum Physics: What Everyone Needs to Know</em>, Oxford University Press, 2017. It is a clear, non-mathematical account of the same experiments and ideas, and a good next step for anyone who wants the story in words.</p>
 `;

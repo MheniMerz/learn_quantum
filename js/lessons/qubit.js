@@ -14,6 +14,21 @@ export default {
       { icon: 'eye', text: 'Measuring snaps the arrow to the top or the bottom, at random.' },
     ],
   },
+  deeper: `
+    <p>Information is always stored in something physical. In today’s computers a bit is a tiny capacitor that is nearly full of electrons for 1 or nearly empty for 0, and the circuits make sure it is never left half full. Even though the electrons obey quantum physics, no circuit part is in a superposition or entangled with another, so these machines are called classical computers.</p>
+    <h4>One quantum object, two outcomes</h4>
+    <p>A qubit is a single quantum object with two distinguishable states. For a photon they can be vertical and horizontal polarisation. For an electron they can be the upper and lower of two paths. A measurement gives 0 or 1, as for a bit. The difference is that you can choose how to measure. A photon prepared diagonal gives a random answer if you ask vertical or horizontal, and a certain answer if you ask diagonal or antidiagonal. So the state of a qubit does not stand for one hidden 0 or 1.</p>
+    <h4>Where bits and qubits part ways</h4>
+    <ul>
+    <li>A bit can be copied as often as you like. An unknown qubit cannot be copied even once, although its state can be teleported to another place.</li>
+    <li>One reading tells you the value of a bit. No series of measurements on one qubit reveals its state.</li>
+    <li>If many qubits were prepared identically, measuring them in different ways does reveal the state. This is called tomography.</li>
+    </ul>
+    <h4>The state and its phase</h4>
+    <p>The state of a qubit is everything that can be known about it. It gives the probabilities for every measurement you might choose, and on the Bloch sphere it is one arrow. The states |+⟩ and |−⟩ both give 50% zeros and 50% ones when read as 0 or 1. They are still different states. Measure along the diagonal direction and |+⟩ always gives one answer and |−⟩ always gives the other. The difference between them is the phase, the angle around the equator.</p>
+    <p>Phase is also why qubits are delicate. A tiny timing slip between the two parts of a photon’s state can turn diagonal into antidiagonal and spoil a calculation.</p>
+    <h4>Why bother</h4>
+    <p>Qubits can be entangled, and a circuit of gates acting on them can use interference between possibilities. That opens up a few problems that are very slow for ordinary computers. It does not make every problem faster.</p>`,
   math: `
     <p>A qubit state is written with two complex numbers called amplitudes:</p>
     <div class="eq">|ψ⟩ = α|0⟩ + β|1⟩ &nbsp; with &nbsp; |α|² + |β|² = 1</div>
@@ -32,18 +47,29 @@ export default {
     ],
     note: 'Real qubits are things with two quantum levels: a superconducting circuit, a trapped ion, an electron spin, or the polarisation of a single photon.',
   },
-  quiz: {
+  quiz: [{
     q: 'The arrow points at the equator of the Bloch sphere. You measure the qubit 1000 times, preparing it again each time. What do you see?',
     options: ['1000 zeros', 'About 500 zeros and 500 ones', 'A value of 0.5 every time', 'It depends on the phase φ'],
     answer: 1,
     why: 'At θ = 90° both probabilities are cos²(45°) = 0.5. Each shot still gives a plain 0 or 1, and the phase does not change the odds.',
-  },
+  }, {
+    q: 'A qubit in |+⟩ and a qubit in |−⟩ each give about 50% zeros and 50% ones when measured as 0 or 1. Are they the same state?',
+    options: ['Yes, equal probabilities mean equal states', 'No, they differ in phase, and a different measurement tells them apart with certainty', 'Yes, because phase cannot be real', 'No, because |−⟩ has more energy'],
+    answer: 1,
+    why: 'Applying H turns |+⟩ into |0⟩ and |−⟩ into |1⟩, so a measurement set up that way always separates them. The 0 or 1 measurement alone cannot show the phase.',
+  }, {
+    q: 'Alice hands Bob a single qubit in a state he does not know. What can Bob do?',
+    options: ['Copy it, then measure the copies to learn the state', 'Measure it once as 0 or 1 and read off the state exactly', 'Neither: no measurement on one qubit reveals its state, and it cannot be cloned', 'Measure it first along x and then along z to get both answers'],
+    answer: 2,
+    why: 'A single measurement gives a small amount of information and changes the qubit, so a second measurement cannot undo that. Only many identically prepared qubits allow the state to be reconstructed.',
+  }],
   terms: [
     ['Qubit', 'The quantum version of a bit: a system with two basis states, |0⟩ and |1⟩, that can also be in a superposition of them.'],
     ['Bloch sphere', 'A picture of every state of one qubit as a point on a sphere. Poles are |0⟩ and |1⟩; the equator holds the 50/50 states.'],
     ['Amplitude', 'The complex number attached to each basis state. Its squared size is the probability of that result.'],
     ['Phase', 'The angle of an amplitude. One qubit’s phase cannot be measured directly, but differences in phase drive interference.'],
     ['Born rule', 'The probability of a measurement result equals the squared size of its amplitude.'],
+    ['Tomography', 'Working out a quantum state by measuring many identically prepared copies in different ways. One copy is not enough.'],
   ],
   code: `
 from qiskit import QuantumCircuit
