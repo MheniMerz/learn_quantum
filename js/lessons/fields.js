@@ -108,9 +108,9 @@ print(clicks, energy)
 
   build(ctx) {
     const { kit, C, root, THREE } = ctx;
-    const N = 10, SP = 0.76, Y0 = 0.95, R = 0.17;
-    const XD = 4.2;                       // where the detector plate absorbs
-    const X0 = -4.1;                      // where a quantum is launched
+    const N = 10, SP = 0.68, Y0 = 0.95, R = 0.17;
+    const XD = 3.85;                       // where the detector plate absorbs
+    const X0 = -3.8;                      // where a quantum is launched
     const gx = (j) => (j - (N - 1) / 2) * SP, gz = (i) => (i - (N - 1) / 2) * SP;
     const FIELD = {
       light: { col: C.yellow, speed: 3.0, name: 'light' },
@@ -122,8 +122,8 @@ print(clicks, energy)
     const flash = new Array(N).fill(0);
     let clicks = 0, swing = 0, jGain = 1;
 
-    root.add(kit.plate(11.4, 8, C.paper));
-    const mat0 = kit.rbox(8.2, 0.05, 8.0, C.cream, 0.2); mat0.position.set(0, 0.18, 0); root.add(mat0);
+    root.add(kit.plate(10.4, 7.4, C.paper));
+    const mat0 = kit.rbox(7.4, 0.05, 7.2, C.cream, 0.2); mat0.position.set(0, 0.18, 0); root.add(mat0);
 
     // the grid of spheres
     const hash = (a, b, c) => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - Math.floor(v); };
@@ -147,26 +147,26 @@ print(clicks, energy)
     lines.layers.set(1); lines.frustumCulled = false; root.add(lines);
 
     // plucker on the left
-    const pBase = kit.device(1.0, 0.7, 1.4, C.paper, null, C.orange); pBase.position.set(-4.75, 0.18, 0); root.add(pBase);
-    const hammer = new THREE.Group(); hammer.position.set(-4.75, 1.0, 0); root.add(hammer);
+    const pBase = kit.device(1.0, 0.7, 1.4, C.paper, null, C.orange); pBase.position.set(-4.4, 0.18, 0); root.add(pBase);
+    const hammer = new THREE.Group(); hammer.position.set(-4.4, 1.0, 0); root.add(hammer);
     const rod = kit.cyl(0.06, 0.8, C.steel); rod.position.y = 0; hammer.add(rod);
     const head = kit.sphere(0.17, C.orange); head.position.y = 0.85; hammer.add(head);
-    const pivot = kit.sphere(0.1, C.dark); pivot.position.set(-4.75, 1.0, 0); root.add(pivot);
+    const pivot = kit.sphere(0.1, C.dark); pivot.position.set(-4.4, 1.0, 0); root.add(pivot);
 
     // detector plate on the right, with ten lamps
-    const plate = kit.rbox(0.55, 0.45, 8.0, C.paper, 0.1); plate.position.set(4.75, 0.18, 0); root.add(plate);
-    const stripe = kit.rbox(0.59, 0.06, 8.04, C.red, 0.1); stripe.position.set(4.75, 0.63, 0); root.add(stripe);
+    const plate = kit.rbox(0.55, 0.45, 7.2, C.paper, 0.1); plate.position.set(4.4, 0.18, 0); root.add(plate);
+    const stripe = kit.rbox(0.59, 0.06, 7.24, C.red, 0.1); stripe.position.set(4.4, 0.63, 0); root.add(stripe);
     const lamps = [];
     for (let i = 0; i < N; i++) {
-      const l = kit.sphere(0.14, C.steel); l.position.set(4.75, 0.82, gz(i)); root.add(l);
+      const l = kit.sphere(0.14, C.steel); l.position.set(4.4, 0.82, gz(i)); root.add(l);
       const g = kit.glow(C.red, 1.2, 0); g.position.copy(l.position); root.add(g);
       lamps.push({ l, g });
     }
 
     // labels that swap with the chosen field
     const lab = (t, x, y, z, col) => { const l = kit.label(t, 0.5, { bg: '#fffaf2', border: col }); l.position.set(x, y, z); l.visible = false; root.add(l); return l; };
-    const fieldLab = { light: lab('ELECTROMAGNETIC FIELD', -0.6, 1.9, -3.9, '#f5b83d'), electron: lab('ELECTRON FIELD', -0.6, 1.9, -3.9, '#2f6fde') };
-    const detLab = { light: lab('PHOTODETECTORS', 4.75, 1.7, -2.2, '#e5484d'), electron: lab('ELECTRON DETECTORS', 4.75, 1.7, -2.2, '#e5484d') };
+    const fieldLab = { light: lab('ELECTROMAGNETIC FIELD', -0.6, 1.9, -3.6, '#f5b83d'), electron: lab('ELECTRON FIELD', -0.6, 1.9, -3.6, '#2f6fde') };
+    const detLab = { light: lab('PHOTODETECTORS', 4.4, 1.5, -3.3, '#e5484d'), electron: lab('ELECTRON DETECTORS', 4.4, 1.5, -3.3, '#e5484d') };
     const showLabels = () => { for (const k of ['light', 'electron']) { fieldLab[k].visible = detLab[k].visible = st.field === k; } };
     showLabels();
 
@@ -241,13 +241,13 @@ print(clicks, energy)
     const firstQuantum = () => { const p = packets.find((q) => q.state === 'fly'); return p ? new THREE.Vector3(p.xc, Y0 + 0.4, 0) : new THREE.Vector3(-1.5, Y0 + 0.4, 0); };
 
     return {
-      view: { zoom: 0.95, target: [0, 0.8, 0] },
+      view: { zoom: 0.92, target: [0.3, 0.8, 0] },
       callouts: [
         { title: 'The field', text: 'One springy value at every point of space.', icon: 'layers', color: C.blue, side: 'tl', at: [gx(1), Y0 + 0.2, gz(1)] },
         { title: 'Vacuum jitter', text: 'Even with no quanta, the field never sits quite still.', icon: 'wave', color: C.violet, side: 't', at: [gx(5), Y0 + 0.1, gz(0)] },
         { title: 'One quantum', text: 'A lump of ripple. This is what a particle is.', icon: 'atom', color: C.orange, side: 'l', at: firstQuantum },
-        { title: 'Plucker', text: 'Adds one quantum of energy to the field.', icon: 'zap', color: C.orange, side: 'bl', at: [-4.75, 1.5, 0] },
-        { title: 'Detector plate', text: 'Takes a whole quantum at one cell, with one click.', icon: 'target', color: C.red, side: 'r', at: [4.75, 0.9, 1.5] },
+        { title: 'Plucker', text: 'Adds one quantum of energy to the field.', icon: 'zap', color: C.orange, side: 'bl', at: [-4.4, 1.5, 0] },
+        { title: 'Detector plate', text: 'Takes a whole quantum at one cell, with one click.', icon: 'target', color: C.red, side: 'r', at: [4.4, 0.9, 1.5] },
         { title: 'E = hf', text: 'Energy comes in whole units. No half quanta.', icon: 'ruler', color: C.teal, side: 'br', at: [gx(7), Y0, gz(9)] },
       ],
       controls: [

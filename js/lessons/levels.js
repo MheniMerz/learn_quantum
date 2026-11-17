@@ -93,7 +93,7 @@ print('3 E1 photon:', round(1239.84 / (3 * E1)), 'nm')
   build(ctx) {
     const { kit, C, root, THREE } = ctx;
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
-    const CX = -1.0, YW = 1.15, AMP = 0.5, LSCALE = 3.6, NOZ = -5.0;
+    const CX = -1.0, YW = 1.15, AMP = 0.6, LSCALE = 3.6, NOZ = -5.0;
     const SHELF_X = 4.1;
     const st = { n: 1, eps: 3, L: 0.75 };
     const wave = { n1: 1, n2: 1, k: 0 };
@@ -190,7 +190,7 @@ print('3 E1 photon:', round(1239.84 / (3 * E1)), 'nm')
     for (const x of [SHELF_X - 1.25, SHELF_X + 1.25]) { const p = kit.cyl(0.07, top(4) + 0.3, C.steel, 12); p.position.set(x, 0.18, -0.65); root.add(p); }
     for (let n = 1; n <= 4; n++) {
       const s = kit.box(2.2, 0.14, 1.4, levelCol[n]); s.position.set(SHELF_X, top(n) - 0.14, 0); root.add(s);
-      const l = kit.label(`n = ${n}   ${n * n} E₁`, 0.36, { bg: '#fffaf2', border: '#14213d' });
+      const l = kit.label(`n = ${n}   ${n * n} E₁`, 0.5, { bg: '#fffaf2', border: '#14213d' });
       l.position.set(SHELF_X - 2.1, top(n) + 0.05, 0.3); root.add(l);
     }
     const marker = new THREE.Group(); marker.position.set(SHELF_X, markerY(1), 0.05); root.add(marker);
@@ -278,7 +278,7 @@ print('3 E1 photon:', round(1239.84 / (3 * E1)), 'nm')
         { title: 'Standing wave', text: 'Psi must vanish at the walls: only whole half waves fit.', icon: 'wave', color: C.blue, side: 't', at: () => [CX, YW + 0.6, 0] },
         { title: 'Energy ladder', text: 'Rungs at 1, 4, 9, 16 times the lowest energy.', icon: 'layers', color: C.orange, side: 'tr', at: [SHELF_X, top(4) + 0.4, 0] },
         { title: 'Current level', text: 'The glowing marker shows the electron’s rung.', icon: 'target', color: C.red, side: 'r', at: () => marker.position.clone() },
-        { title: 'Lowest rung', text: 'Even here the wave has energy. No resting at zero.', icon: 'info', color: C.teal, side: 'br', at: [SHELF_X, top(1) + 0.2, 0.5] },
+        { title: 'Lowest rung', text: 'Even here the wave has energy. No resting at zero.', icon: 'info', color: C.teal, side: 'b', at: [SHELF_X, top(1) + 0.2, 0.5] },
         { title: 'Odds on floor', text: 'The square of psi: where the electron may be found.', icon: 'hist', color: C.violet, side: 'bl', at: () => [CX, 0.3, 0.7] },
       ],
       controls: [
