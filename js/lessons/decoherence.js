@@ -124,7 +124,7 @@ p1 = rho.data[1, 1].real                      # still 0.5
     const sup = (n) => String(n).replace(/-/g, '⁻').replace(/[0-9]/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
     const tScreen = () => {
       const base = Math.min(200, Math.max(0.05, 1.5 * Math.pow(10, 0.08 * (logTreal(st.size) + 10))));
-      return base / st.env / (st.iso ? 12 : 1);
+      return (base / st.env) * (st.iso ? 12 : 1);
     };
     const nu = () => 1 / (tScreen() * LNF);                  // hits per second on screen
     const realText = () => {
@@ -153,15 +153,16 @@ p1 = rho.data[1, 1].real                      # still 0.5
 
     // fringe meter
     const MX = 3.4, NB = 24, BW = 0.12, BS = 0.14, HMAX = 1.6, BY = 0.55;
-    const mbase = kit.rbox(4.0, 0.16, 1.0, C.dark, 0.1); mbase.position.set(MX, 0.18, -0.6); root.add(mbase);
-    const panel = kit.box(3.7, 2.3, 0.12, C.paper); panel.position.set(MX, 0.34, -0.85); root.add(panel);
-    const stripe = kit.box(3.74, 0.1, 0.14, C.violet); stripe.position.set(MX, 2.64, -0.85); root.add(stripe);
+    const meter = new THREE.Group(); meter.position.set(MX, 0, -0.4); meter.rotation.y = Math.PI / 4; root.add(meter);
+    const mbase = kit.rbox(4.0, 0.16, 1.0, C.dark, 0.1); mbase.position.set(0, 0.18, 0); meter.add(mbase);
+    const panel = kit.box(3.7, 2.3, 0.12, C.paper); panel.position.set(0, 0.34, -0.25); meter.add(panel);
+    const stripe = kit.box(3.74, 0.1, 0.14, C.violet); stripe.position.set(0, 2.64, -0.25); meter.add(stripe);
     const bars = [];
     for (let k = 0; k < NB; k++) {
-      const b = kit.box(BW, 1, 0.14, C.orange); b.position.set(MX + (k - (NB - 1) / 2) * BS, BY, -0.72); root.add(b); bars.push(b);
+      const b = kit.box(BW, 1, 0.14, C.orange); b.position.set((k - (NB - 1) / 2) * BS, BY, -0.12); meter.add(b); bars.push(b);
     }
-    root.add(kit.line([[MX - 1.7, BY + HMAX / 2, -0.62], [MX + 1.7, BY + HMAX / 2, -0.62]], C.ink, { dashed: true, opacity: 0.6 }));
-    const mLab = kit.label('INTERFERENCE FRINGES', 0.42, { bg: '#fffaf2', border: '#8a4fd6' }); mLab.position.set(MX, 3.25, -0.85); root.add(mLab);
+    meter.add(kit.line([[-1.7, BY + HMAX / 2, -0.02], [1.7, BY + HMAX / 2, -0.02]], C.ink, { dashed: true, opacity: 0.6 }));
+    const mLab = kit.label('INTERFERENCE FRINGES', 0.42, { bg: '#fffaf2', border: '#8a4fd6' }); mLab.position.set(0, 3.25, -0.25); meter.add(mLab);
     const setBars = (V) => {
       for (let k = 0; k < NB; k++) {
         const h = HMAX * 0.5 * (1 + V * Math.cos((2 * Math.PI * k) / 12));
@@ -174,7 +175,7 @@ p1 = rho.data[1, 1].real                      # still 0.5
     const NP = 36, BOX = { x0: -5.1, x1: 0.3, y0: 0.7, y1: 4.5, z0: -2.5, z1: 2.5 };
     const parts = [];
     for (let i = 0; i < NP; i++) {
-      const m = kit.sphere(0.09, C.steel); root.add(m);
+      const m = kit.sphere(0.13, C.yellow); root.add(m);
       const p = { m, pos: V3(0, 0, 0), vel: V3(0, 0, 0), mode: 'drift', age: 0, from: V3(0, 0, 0), to: V3(0, 0, 0), dur: 0.35, tagged: false };
       // deterministic start
       const h = (a) => { const v = Math.sin((i + 1) * 12.9898 + a * 78.233) * 43758.5453; return v - Math.floor(v); };
@@ -187,7 +188,7 @@ p1 = rho.data[1, 1].real                      # still 0.5
     const visCount = () => (st.iso ? 3 : Math.round(4 + 32 * st.env));
     const keepOut = () => (st.iso ? 2.6 : RB + 0.4);
     const randDir = () => V3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
-    const tag = (p, on) => { p.tagged = on; p.m.material.color.set(on ? C.violet : C.steel); };
+    const tag = (p, on) => { p.tagged = on; p.m.material.color.set(on ? C.violet : C.yellow); };
 
     let shellFlash = 0;
     const showReadouts = () => {
@@ -224,7 +225,7 @@ p1 = rho.data[1, 1].real                      # still 0.5
         { title: 'Arrow shrinks', text: 'Each hit shortens the arrow toward the centre.', icon: 'rotr', color: C.red, side: 't', at: () => bloch.tip.getWorldPosition(new THREE.Vector3()) },
         { title: 'Environment', text: 'Air molecules and light bump into the qubit.', icon: 'globe', color: C.teal, side: 'l', at: [-4.6, 2.2, 1.6] },
         { title: 'Tagged particle', text: 'A hit leaves a record in the particle: it turns violet.', icon: 'search', color: C.violet, side: 'bl', at: [-3.4, 1.0, 2.0] },
-        { title: 'Fringe meter', text: 'Its contrast is the arrow’s equatorial length.', icon: 'wave', color: C.violet, side: 'tr', at: [MX, 2.7, -0.85] },
+        { title: 'Fringe meter', text: 'Its contrast is the arrow’s equatorial length.', icon: 'wave', color: C.violet, side: 'tr', at: [MX, 2.7, -0.4] },
         { title: 'Odds stay 50/50', text: 'The height of the arrow never changes.', icon: 'dice', color: C.blue, side: 'r', at: [BC.x + 1.3, BC.y + 0.05, 0.6] },
       ],
       controls: [
