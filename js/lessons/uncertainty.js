@@ -33,7 +33,7 @@ export default {
     <div class="eq">Δx · Δp ≥ ħ/2 &nbsp; with &nbsp; ħ = h/2π = 1.055 × 10<sup>−34</sup> J·s</div>
     <p>This lesson uses a Gaussian psi wave, which has the smallest possible product. If the slit gives a position spread σ<sub>x</sub> = w/2, the momentum spread is:</p>
     <div class="eq">σ<sub>p</sub> = ħ / (2σ<sub>x</sub>)</div>
-    <p>A particle with forward momentum p<sub>0</sub> and sideways momentum p<sub>z</sub> is deflected by an angle given by sin θ = p<sub>z</sub>/p<sub>0</sub>. It lands a distance L tan θ from the centre of a screen at distance L, so a narrower slit gives a wider pattern.</p>
+    <p>A particle with forward momentum p<sub>0</sub> and sideways momentum p<sub>z</sub> is deflected by an angle given by tan θ = p<sub>z</sub>/p<sub>0</sub>. It lands a distance L tan θ from the centre of a screen at distance L, so a narrower slit gives a wider pattern.</p>
     <p>Here p<sub>0</sub> = 6 ħ/nm, which is a wavelength of 2π/6 ≈ 1.05 nm.</p>`,
   facts: {
     rows: [
@@ -105,8 +105,8 @@ print(np.std(pz) * sigma_x)               # close to 0.5
     const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
     const kick = () => {
       const pz = sigP() * gauss();
-      const th = Math.asin(kit.clamp(pz / P0, -0.97, 0.97));
-      return { pz, y: L * Math.tan(th) };
+      // forward momentum P0 stays fixed, so tan θ = pz / P0 and the landing point is L·pz/P0
+      return { pz, y: L * pz / P0 };
     };
 
     // ---------- bench ----------
