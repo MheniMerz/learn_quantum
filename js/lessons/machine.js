@@ -17,7 +17,7 @@ export default {
   deeper: `
     <p>The idea of a quantum computer began in 1981 with Richard Feynman. The equations that describe many interacting quantum objects cannot be solved exactly on an ordinary computer. A molecule with 500 electrons already has about 10<sup>150</sup> possible combinations to track, more than there are particles in the universe. His answer was to fight quantum with quantum: use controllable qubits to imitate the molecule. To check the result, make the molecule that the simulation recommends and test it in the lab.</p>
     <h4>Why it is so hard</h4>
-    <p>A computation only works if every qubit stays in exactly the intended superposition for the whole run. The states |+⟩ and |−⟩ give the same odds when read as 0 or 1, but they are different states, and a tiny timing slip between the two parts of a photon’s state can turn one into the other. Any stray disturbance, which physicists call noise, can spoil the answer.</p>
+    <p>A computation only works if the information it carries stays close enough to the intended state for the whole run. Error correction can repair small slips, but only if the hardware keeps them rare. The states |+⟩ and |−⟩ give the same odds when read as 0 or 1, but they are different states, and a tiny timing slip between the two parts of a photon’s state can turn one into the other. Any stray disturbance, which physicists call noise, can spoil the answer.</p>
     <h4>Heat and isolation</h4>
     <p>Jiggling atoms kick qubits. A gate made of a single phosphorus atom in silicon works only when the crystal is cooled to extreme cold, because heat makes the electron’s wave leak out of its channel. This is why the chip in this lesson sits at the bottom of a fridge, far colder than outer space, and why such machines will not be desktop computers.</p>
     <h4>Fixing errors</h4>
@@ -67,7 +67,7 @@ export default {
     q: 'A molecule has 500 electrons, and each can be treated as having two states. About how many amplitudes describe the exact state of all of them?',
     options: ['500', 'About 250,000', 'About 10^150', 'About one million'],
     answer: 2,
-    why: 'Each added electron doubles the count, giving 2^500, which is about 10^150. No ordinary memory could hold that many numbers, but 500 good qubits could imitate the molecule.',
+    why: 'Each added electron doubles the count, giving 2^500, which is about 10^150. No ordinary memory could hold that many numbers, while qubits hold such states naturally. A real molecule needs more careful counting, but this doubling is why quantum simulation is attractive.',
   }],
   terms: [
     ['Dilution refrigerator', 'A fridge that mixes two kinds of helium to reach about 10 millikelvin, far colder than outer space.'],
