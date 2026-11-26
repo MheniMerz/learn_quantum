@@ -19,12 +19,12 @@ export default {
     <h4>Information has a body</h4>
     <p>A bit sounds abstract, yet it always lives in something real: a groove in a disc, a magnet pointing up or down, a charge on a tiny capacitor. So the laws of physics set what storing and processing information can mean.</p>
     <h4>What a computer does</h4>
-    <p>A computer takes in information, changes it by a programmed series of steps and hands back a result. Gear-driven adding machines did this, then relay machines, and since the 1940s all-electronic circuits. In a chip, a bit is a capacitor nearly full of electrons (1) or nearly empty (0). Electrons obey quantum rules inside the transistors, but no circuit part is ever in a blend of states shared with another part. Classical physics describes the information well, so we call these classical computers.</p>
+    <p>A computer takes in information, changes it by a programmed series of steps and hands back a result. Gear-driven adding machines did this, then relay machines, and since the 1940s all-electronic circuits. In a chip, a bit is a capacitor nearly full of electrons (1) or nearly empty (0). Electrons obey quantum rules inside the transistors, but each bit is held in states so clearly different, and so constantly disturbed by the surroundings, that no useful blend of 0 and 1 survives. Classical physics describes the information well, so we call these classical computers.</p>
     <h4>Gates and an adder</h4>
-    <p>Text is stored as strings of bits, and logic gates do the work. An AND gate outputs 1 only if both inputs are 1. An XOR gate outputs 1 only if its inputs differ. These two are enough to build every classical computer. Feed the same inputs to one of each and you get a half adder: XOR is the sum digit, AND is the carry, and 1 + 1 gives sum 0 with carry 1, which is binary 10. Join OR from one AND and two XOR gates, chain more gates, and you can add numbers of any length.</p>
+    <p>Text is stored as strings of bits, and logic gates do the work. An AND gate outputs 1 only if both inputs are 1. An XOR gate outputs 1 only if its inputs differ. These two, plus a steady 1 to feed in where needed, are enough to build every classical computer. Feed the same inputs to one of each and you get a half adder: XOR is the sum digit, AND is the carry, and 1 + 1 gives sum 0 with carry 1, which is binary 10. Join OR from one AND and two XOR gates, chain more gates, and you can add numbers of any length.</p>
     <p>Notice what these gates do with their inputs. Two bits go in and one comes out, so from the output you cannot work out the input. Information is thrown away.</p>
     <h4>How small can a gate get?</h4>
-    <p>A gate in the first electronic computers was a glass vacuum tube as big as your thumb. By 1970 it measured about 10 000 nanometres. By 2012 neighbouring gates sat only about 22 nanometres apart, around a hundred silicon atoms. At the extreme, one phosphorus atom buried in silicon can act as a gate, but only when kept extremely cold. At this scale single atoms behave randomly, and quantum physics takes over.</p>
+    <p>A gate in the first electronic computers was a glass vacuum tube as big as your thumb. By 1970 it measured about 10 000 nanometres. By 2012 chips were made on a process called “22 nanometre”. That name no longer measures any one feature, but the smallest parts, such as the gate of a transistor, were about 30 nanometres long, roughly 150 silicon atoms. At the extreme, one phosphorus atom buried in silicon can act as a gate, but only when kept extremely cold. At this scale single atoms behave randomly, and quantum physics takes over.</p>
     <h4>Carriers that behave quantum mechanically</h4>
     <p>Suppose each bit is a single photon or electron with two states, such as horizontal and vertical polarisation. That object is a qubit. Measured, it gives 0 or 1, but before that it can be a superposition of both, and the result is then random. A qubit cannot be copied, and no series of measurements can reveal its state.</p>
     <p>Such a blend survives only if the gates act as one undivided, reversible (unitary) process. So a quantum gate needs as many outputs as inputs, and the outputs must fix the inputs. The CNOT gate does this: the control passes through unchanged and flips the target if it is 1. Feed it a control in a superposition and the two qubits come out entangled.</p>`,
@@ -43,7 +43,7 @@ export default {
       ['XOR', 'Outputs 1 only if A and B differ'],
       ['Half adder', 'Sum = A XOR B, Carry = A AND B'],
       ['Gate size, 1970', 'About 10 000 nm'],
-      ['Gate spacing, 2012', 'About 22 nm, roughly 100 atoms'],
+      ['Transistor gate length, 2012', 'About 30 nm (the “22 nm” process), roughly 150 atoms'],
       ['Quantum gates', 'Reversible: as many outputs as inputs'],
     ],
     note: 'A classical chip holds billions of gates. A quantum processor has far fewer qubits and needs extreme cold or isolation to keep them in superposition.',
@@ -62,10 +62,10 @@ export default {
       why: 'Superposition survives only through unitary processes. These have as many outputs as inputs and can always be undone.',
     },
     {
-      q: 'In 2012 neighbouring gates were about 22 nm apart. A silicon atom is about 0.2 nm across. Roughly how many atoms is that?',
+      q: 'In 2012 a transistor gate was about 30 nm long. A silicon atom is about 0.2 nm across. Roughly how many atoms is that?',
       options: ['About 10', 'About 100', 'About 10 000', 'About a million'],
       answer: 1,
-      why: '22 nm divided by 0.2 nm is 110, so around a hundred atoms. At this scale quantum effects can no longer be ignored.',
+      why: '30 nm divided by 0.2 nm is 150, so a hundred or two atoms. At this scale quantum effects can no longer be ignored.',
     },
   ],
   terms: [
