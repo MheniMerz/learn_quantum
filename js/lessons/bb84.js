@@ -11,7 +11,7 @@ export default {
     bullets: [
       { icon: 'dice', text: 'Random bits and random bases. Only matching bases make the key.' },
       { icon: 'spy', text: 'Eve must measure to learn a bit, and a wrong-basis measurement disturbs the photon.' },
-      { icon: 'shield', text: 'No Eve: 0% errors. With Eve: about 25%. Above 11% they throw the key away.' },
+      { icon: 'shield', text: 'No Eve: 0% errors. Eve measuring every photon: about 25%. Too many errors and they abort.' },
     ],
   },
   deeper: `
@@ -19,9 +19,9 @@ export default {
     <h4>Photons as a courier</h4>
     <p>Alice sends one photon for each key bit. For each photon she picks a random bit and one of two schemes: vertical and horizontal, or the two diagonals. Within a scheme the two polarisations stand for 0 and 1. Bob does not know her scheme, so he picks one at random for every photon. If his choice matches hers, he reads her bit with certainty. If not, his result is a coin toss.</p>
     <h4>Sifting</h4>
-    <p>When all the photons have arrived, they announce their schemes in public and keep the bit values secret. Cases with different schemes are dropped, about half of them. The rest agree perfectly. For a key of 5000 bits, Alice needs to send roughly 10,000 photons.</p>
+    <p>When all the photons have arrived, they announce their schemes over an ordinary public channel and keep the bit values secret. That channel need not be secret, but it must be authenticated, so each side knows the messages really come from the other. Without that, Eve could pose as Bob to Alice and as Alice to Bob. Cases with different schemes are dropped, about half of them. The rest agree perfectly. For a key of 5000 bits, Alice needs to send roughly 10,000 photons.</p>
     <h4>Why Eve is caught</h4>
-    <p>Eve does not know the scheme either. She guesses, measures, and sends a fresh photon on to Bob. When her guess is right, nothing shows. When it is wrong, the photon she forwards is prepared in the wrong scheme, and if Bob then uses Alice’s scheme he gets the wrong bit half the time. Overall about a quarter of the sifted bits disagree. She cannot copy each photon and measure only the copy, because an unknown quantum state cannot be copied. Alice and Bob compare a random sample of the sifted bits in public. If they all agree they use the remainder. If many differ, they throw the whole key away and try again.</p>
+    <p>Eve does not know the scheme either. She guesses, measures, and sends a fresh photon on to Bob. When her guess is right, nothing shows. When it is wrong, the photon she forwards is prepared in the wrong scheme, and if Bob then uses Alice’s scheme he gets the wrong bit half the time. If she does this to every photon, about a quarter of the sifted bits disagree. She cannot copy each photon and measure only the copy, because an unknown quantum state cannot be copied. Alice and Bob compare a random sample of the sifted bits in public. Those revealed bits are thrown away. If they all agree, they keep the rest. If many differ, they throw the whole key away and try again.</p>
     <h4>Real links</h4>
     <p>Real hardware is noisy, and Eve might tap only a few photons to stay hidden. Two steps from probability theory handle this. Error correction removes the disagreements. Privacy amplification combines groups of bits into a shorter key, so that whatever Eve learned about the originals tells her almost nothing about the new one. The price is that Alice sends many more photons than the final key has bits.</p>
     <h4>Where it stands</h4>
@@ -40,8 +40,8 @@ export default {
       ['Bases', '+ (0°, 90°) and × (45°, 135°)'],
       ['Chance bases match', '1/2, so about half the photons are kept'],
       ['QBER without Eve', '0% in this ideal model'],
-      ['QBER with Eve', 'about 25%'],
-      ['Abort threshold', 'above about 11%'],
+      ['QBER with Eve', 'about 25% if she measures every photon'],
+      ['Abort threshold', 'about 11% in the idealised theory; real systems set their limit from their noise and key length'],
       ['Eve stays hidden', '(3/4)ⁿ over n checked bits'],
     ],
     note: 'Fibre QKD links work over hundreds of kilometres, and the Micius satellite shared keys across 1200 km in 2017. The key is then used with a one-time pad or to seed an encryption scheme such as AES.',
@@ -341,8 +341,11 @@ qc.measure(0, 0)
         const q = sifted ? 100 * errors / sifted : 0;
         ctx.log(`Sifted key: ${sifted} bits out of ${nPhotons}. Errors: ${errors} (QBER ${q.toFixed(0)}%).`, 'hi');
         if (!sifted) ctx.log('No bases matched. Send more photons.', 'warn');
-        else if (q > 11) ctx.log('Eavesdropper detected. Throw the key away.', 'warn');
-        else ctx.log('Key is safe to use.', 'ok');
+        else if (q > 11) ctx.log('Too many errors: abort and discard these bits. Eve, or a noisy line, disturbed the photons.', 'warn');
+        else {
+          ctx.log('Error rate low enough to continue. These raw bits still need error correction and privacy amplification before they become a usable key.', 'ok');
+          if (sifted < 30) ctx.log(`With only ${sifted} sifted bits, an Eve measuring every photon would still go unnoticed ${(100 * 0.75 ** sifted).toFixed(sifted < 12 ? 0 : 2)}% of the time. Real links check far more bits.`, 'dim');
+        }
         ctx.log('Measuring a photon in the wrong basis disturbs it, so listening leaves fingerprints.', 'dim');
         busy = false;
       },
