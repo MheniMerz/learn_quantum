@@ -22,9 +22,9 @@ export default {
     <h4>Which-path records kill interference</h4>
     <p>Send a particle through two routes and let something record which one it took, even a spring that warms slightly. The fringes vanish and the odds become those of a ball. What matters is the physical trace, not anyone reading it. A pinball would leave sound, heat and scattered light everywhere, so it always behaves as if it took one route.</p>
     <h4>The measurement problem</h4>
-    <p>Quantum theory has two kinds of process: smooth reversible evolution, and a measurement that gives one definite result. It does not say where one ends and the other begins. A collapse that reached distant detectors instantly would break relativity, so many physicists treat the quantum state as bookkeeping that is updated when new information arrives.</p>
+    <p>Quantum theory has two kinds of process: smooth reversible evolution, and a measurement that gives one definite result. It does not say where one ends and the other begins. A collapse would have to reach distant detectors instantly. It cannot be used to send a signal, so it does not let anything outrun light, but it sits uneasily with relativity, and many physicists prefer to treat the quantum state as bookkeeping that is updated when new information arrives.</p>
     <h4>How decoherence helps</h4>
-    <p>A real detector does not just flip one switch. It sets off an avalanche of thousands of electrons, and the result is copied into a memory and then into many records. Every part of that chain becomes entangled with the measured system. Look at the system alone and the superposition has gone: only the pattern of “either this or that” remains. To undo the measurement you would need to know and reverse the state of everything that holds the record, which is hopeless in practice. This is called decoherence, and it also explains why everyday objects look definite.</p>
+    <p>A real detector does not just flip one switch. It sets off an avalanche of thousands of electrons, and the result is copied into a memory and then into many records. Every part of that chain becomes entangled with the measured system. Look at the system alone and its interference has gone: it now behaves just like “either this or that”. The superposition has not vanished; it has spread out into the system and its surroundings together. To undo the measurement you would need to know and reverse the state of everything that holds the record, which is hopeless in practice. This is called decoherence. It explains why we never see interference between everyday alternatives. Whether it also explains why one definite result happens is still debated.</p>
     <h4>Is that the whole story?</h4>
     <p>Not everyone thinks so. In principle, one could still reverse the whole entangled process, so the result has not become truly irreversible. A reply says that a measurement is defined by a permanent, copied record, and a copied record cannot be reversed without breaking the copies. Views on the meaning of quantum probability also differ. Some treat it as a degree of belief that an observer updates, while the randomness itself belongs to nature. Others find that too personal. The question is open.</p>`,
   math: `
@@ -237,7 +237,7 @@ p1 = rho.data[1, 1].real                      # still 0.5
         { type: 'readout', id: 'coh', label: 'Coherence', value: '100%' },
         { type: 'readout', id: 'p0', label: 'P(0)', value: '50%' },
         { type: 'readout', id: 'p1', label: 'P(1)', value: '50%' },
-        { type: 'readout', id: 'treal', label: 'Real T₂ (rough)', value: '≈ 10⁻¹⁰ s' },
+        { type: 'readout', id: 'treal', label: 'Toy T₂ (illustrative)', value: '≈ 10⁻¹⁰ s' },
       ],
       update(dt, t) {
         if (st.active) {
