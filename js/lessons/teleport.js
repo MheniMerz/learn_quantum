@@ -20,7 +20,7 @@ export default {
     <p>Alice has the message qubit. She and Bob also share an entangled pair, made at a source and split between them beforehand. The delivery can take as long as it likes, as long as it is finished before the teleportation. They also need an ordinary channel such as a telephone or a radio link.</p>
     <h4>The steps</h4>
     <ul>
-    <li>Alice lets the message qubit interact with her half of the pair in an entangling gate. All three qubits are now entangled, and Bob has learned nothing.</li>
+    <li>Alice lets the message qubit interact with her half of the pair in an entangling gate, then applies H to the message qubit. Together with the next step this is a Bell measurement. Bob has learned nothing.</li>
     <li>Alice measures her two qubits. There are four possible outcomes, all equally likely. For each one, quantum theory says exactly how Bob’s qubit is related to the message.</li>
     <li>Alice tells Bob which outcome she saw, which takes two ordinary bits. Bob applies the matching fix, a flip, a phase flip, both or neither. His qubit is now in the message state.</li>
     </ul>
@@ -28,10 +28,11 @@ export default {
     <p>Nobody ever learns the state. Alice’s original is gone, because her measurement used it up, so the state has moved rather than been copied. No-cloning is respected.</p>
     <p>The process is quick but not instant. Before the two bits arrive, Bob’s qubit gives fair coin tosses whatever Alice does, and nothing about the message can be read from it. The bits travel no faster than light, so the message cannot arrive faster either.</p>
     <h4>What it is for</h4>
-    <p>Teleportation was first shown with single photons in the 1990s. Later experiments used ions, atoms and superconducting circuits. It is a way to pass quantum information between distant quantum computers and across quantum networks. Teleporting a whole person would be hopeless. It would take an entangled pair for every atom, and an immense stream of data to send.</p>`,
+    <p>Teleportation was first shown with single photons in the 1990s. Later experiments used ions, atoms and superconducting circuits. It is a way to pass quantum information between distant quantum computers and across quantum networks. Teleporting a whole person would be hopeless. Each qubit of quantum information needs one entangled pair and two bits, and a body holds an unimaginable number of them.</p>`,
   math: `
-    <p>Alice holds the message |ψ⟩ = α|0⟩ + β|1⟩ and half of the pair |Φ⁺⟩ = (|00⟩ + |11⟩)/√2. Rewrite the three-qubit state in Alice’s Bell basis and it splits into four equal parts:</p>
-    <div class="eq">|ψ⟩|Φ⁺⟩ = ½ Σ |m₀m₁⟩ ⊗ X<sup>m₁</sup> Z<sup>m₀</sup>|ψ⟩</div>
+    <p>Alice holds the message |ψ⟩ = α|0⟩ + β|1⟩ and half of the pair |Φ⁺⟩ = (|00⟩ + |11⟩)/√2. Rewrite the three-qubit state in Alice’s Bell basis and it splits into four equal parts, one for each Bell state |B<sub>m₀m₁</sub>⟩ of her two qubits:</p>
+    <div class="eq">|ψ⟩|Φ⁺⟩ = ½ Σ |B<sub>m₀m₁</sub>⟩ ⊗ X<sup>m₁</sup> Z<sup>m₀</sup>|ψ⟩</div>
+    <p>Alice’s CNOT and H turn each Bell state into the plain bits m₀m₁, so reading her qubits tells her which part she got.</p>
     <p>Each result (m₀, m₁) has probability ¼, whatever α and β are. So her bits say nothing about |ψ⟩. Bob’s qubit is the message hit by a known Pauli twist:</p>
     <div class="eq">00 → I &nbsp;&nbsp; 01 → X &nbsp;&nbsp; 10 → Z &nbsp;&nbsp; 11 → ZX</div>
     <p>Bob undoes the twist: X if m₁ = 1, then Z if m₀ = 1. His qubit is exactly |ψ⟩ again.</p>
@@ -39,7 +40,7 @@ export default {
   facts: {
     rows: [
       ['First done', '1997, with single photons in the lab'],
-      ['Distance record', 'Over 1,200 km, ground to the Micius satellite (2017)'],
+      ['Satellite demonstration', 'Up to about 1,400 km, ground to the Micius satellite (2017)'],
       ['Cost per qubit', '1 entangled pair + 2 classical bits'],
       ['Alice’s original', 'Destroyed by the measurement'],
       ['Speed limit', 'Set by the two classical bits'],
@@ -333,8 +334,8 @@ with qc.if_test((qc.clbits[0], 1)):
       // Bob's sphere shows his (scrambled) qubit
       colourBob(GREY);
       await ctx.tween(0.7, (k) => bob.set(bobTo[0] * k, bobTo[1] * k, bobTo[2] * k));
-      ctx.log(`Bob’s qubit already points at ${vs(bobTo)}, a twisted copy of the message ${vs(before)}.`, '');
-      ctx.log('He cannot tell which of the four twists it is until the two bits arrive.', 'dim');
+      ctx.log(`In the simulator’s full view, Bob’s qubit now points at ${vs(bobTo)}, a twisted copy of the message ${vs(before)}.`, '');
+      ctx.log('Bob cannot see this. Until the two bits arrive, his qubit looks completely random to him.', 'dim');
       step = 2; busy = false;
     }
 
@@ -411,7 +412,7 @@ with qc.if_test((qc.clbits[0], 1)):
       callouts: [
         { title: 'Message qubit', text: 'The state Alice wants to send. Steer it with the sliders.', icon: 'sphere', color: C.orange, side: 'tl', at: () => msg.localToWorld(msg.point(0, 0, 1)) },
         { title: 'Pair source', text: 'Makes an entangled pair and sends a half each way by fibre.', icon: 'link', color: C.violet, side: 't', at: [0, 1.85, -1.5] },
-        { title: 'Bob’s qubit', text: 'Empty until the bits arrive and the fix is applied.', icon: 'target', color: C.teal, side: 'tr', at: () => bob.localToWorld(bob.point(0, 0, 1)) },
+        { title: 'Bob’s qubit', text: 'Looks random to Bob until the bits arrive and the fix is applied.', icon: 'target', color: C.teal, side: 'tr', at: () => bob.localToWorld(bob.point(0, 0, 1)) },
         { title: 'Bell measurement', text: 'Alice measures message and her half. Lamps show m0, m1.', icon: 'eye', color: C.blue, side: 'bl', at: [-4.2, 1.45, -0.05] },
         { title: 'Correction', text: 'X and Z keys: Bob presses what the two bits say.', icon: 'gate', color: C.teal, side: 'br', at: [4.2, 1.5, -0.05] },
         { title: 'Classical cable', text: 'Two ordinary bits. They cannot beat the speed of light.', icon: 'send', color: C.yellow, side: 'b', at: [0, 0.3, 2.95] },
