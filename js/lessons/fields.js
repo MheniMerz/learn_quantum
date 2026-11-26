@@ -23,7 +23,7 @@ export default {
     <h4>What a photon is</h4>
     <p>For one colour of light, each quantum carries E = hf, where f is the frequency and h is Planck’s constant. A photon is one quantum of excitation of the electromagnetic field. It is not a tiny bullet. It can be a tight clump or a broad ripple, depending on how it was made. What makes it a particle is that it is indivisible. A classical ripple would give a little energy to every detector in reach. A quantum ripple gives all of it to one detector, picked at random with the odds set by the ripple’s shape.</p>
     <h4>Electrons are ripples too</h4>
-    <p>The same idea covers matter. There is an electron field filling space, and an electron is one excitation of it. Every kind of elementary particle has its own field. Fields can swap energy: a photon can vanish while an electron and a positron appear. That happens only at very high energies, which is why pencils do not pop in and out of existence.</p>
+    <p>The same idea covers matter. There is an electron field filling space, and an electron is one excitation of it. Every kind of elementary particle has its own field, shared with its antiparticle. Fields can swap energy: a high-energy photon passing close to an atomic nucleus can vanish while an electron and a positron appear. A lone photon in empty space cannot do this, because energy and momentum could not both be conserved. It needs very high energies, which is why pencils do not pop in and out of existence.</p>
     <h4>The quantum vacuum</h4>
     <p>Remove every quantum and the field is in its lowest-energy state, the vacuum. It still jitters. A field with a value of exactly zero and a rate of change of exactly zero would break the uncertainty principle. Measurements of hydrogen’s energy levels match theory only when this jitter is included.</p>
     <h4>Where mass comes from</h4>
@@ -31,10 +31,10 @@ export default {
   math: `
     <p>The energy of one quantum of a field oscillating at frequency f:</p>
     <div class="eq">E = hf &nbsp;&nbsp; h = 6.626 × 10<sup>−34</sup> J·s</div>
-    <p>A mode of the field holding n quanta has energy:</p>
+    <p>A mode of the light field, or of any field whose quanta can pile up, holding n quanta has energy:</p>
     <div class="eq">E<sub>n</sub> = (n + ½) hf</div>
-    <p>Setting n = 0 leaves the vacuum energy ½hf. That leftover is the jitter. A detector can absorb energy only in steps of hf, so a mode of 5 GHz gives up 3.3 × 10<sup>−24</sup> J per click, never half of that.</p>
-    <p>When a photon turns into an electron and a positron, one quantum leaves the light field and one enters each of two matter fields. Energy is conserved, with E = mc² setting the price of the pair.</p>`,
+    <p>Setting n = 0 leaves the vacuum energy ½hf. That leftover is the jitter. A detector can absorb energy only in steps of hf, so a mode of 5 GHz gives up 3.3 × 10<sup>−24</sup> J per click, never half of that. Electron fields follow a different rule: one mode holds at most one electron.</p>
+    <p>When a photon turns into an electron and a positron, one quantum leaves the light field and two enter the electron field: an electron and its antiparticle. A nearby nucleus takes up some momentum. Energy is conserved, with E = mc² setting the price of the pair.</p>`,
   facts: {
     rows: [
       ['One quantum of light', 'E = hf, a photon'],
@@ -44,7 +44,7 @@ export default {
       ['Higgs particle', 'Detected at CERN in 2012'],
       ['Photon at 5 GHz', 'E = 3.3 × 10⁻²⁴ J'],
     ],
-    note: 'Superconducting quantum chips use microwave resonators that hold zero, one or a few photons of field energy. Their vacuum jitter is one reason they must be kept very cold.',
+    note: 'Superconducting quantum chips use microwave resonators that hold zero, one or a few photons of field energy. They are kept very cold so that heat does not fill them with stray photons. Cooling removes this thermal noise, but the vacuum jitter remains even at absolute zero.',
   },
   quiz: [
     {
