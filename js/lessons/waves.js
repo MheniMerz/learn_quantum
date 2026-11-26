@@ -20,11 +20,11 @@ export default {
     <p>Fire electrons one at a time at a wall with two narrow slits. Each electron ends as a single dot on a detecting screen. After hundreds of dots a pattern shows up: bands where dots pile up and bands where almost none arrive. Ripples on a pond make the same picture. Waves spread from each slit and overlap. Where crest meets crest the water heaves, and where crest meets trough it stays flat. This is interference.</p>
     <h4>What is waving?</h4>
     <p>Not water, and not the electron itself. The thing that ripples is called the psi wave, written ψ. It is a wave of possibility. It leaves both slits at once and has a value at every point of the screen. Where the two ripples add up, ψ is large. Where they cancel, ψ is zero.</p>
-    <p>The electron is never smeared out. A detector always finds it at one point. What ψ controls is the odds: the chance of a dot at a spot is the square of ψ there. A spot where ψ is zero is a spot where no dot ever lands, even though dots land on both sides of it.</p>
+    <p>The psi wave can be spread out, but a detector always finds the electron at one point. What ψ controls is the odds: the chance of a dot at a spot is the square of ψ there. A spot where ψ is zero is a spot where no dot ever lands, even though dots land on both sides of it.</p>
     <h4>How long is the wave?</h4>
     <p>The wavelength is the distance from one crest to the next. For matter it is fixed by momentum, which is mass times speed: λ = h/p, where h is Planck's constant, an extremely small number. More speed means more momentum and a shorter wavelength. An electron at a million metres per second has a wavelength of about 0.7 nanometres, close to the spacing between atoms. A thrown ball has a wavelength far too small to show any stripes, which is why everyday objects look like plain particles.</p>
     <h4>Reading the stripes</h4>
-    <p>The stripes are spaced by roughly the wavelength times the distance to the screen, divided by the slit spacing. A shorter wavelength or wider slit spacing gives finer stripes. Close one slit and only one set of ripples is left. With nothing to interfere with, the stripes give way to one smooth blob.</p>
+    <p>The stripes are spaced by roughly the wavelength times the distance to the screen, divided by the slit spacing. A shorter wavelength or wider slit spacing gives finer stripes. Close one slit and only one set of ripples is left, so the two-slit stripes disappear. What remains is the diffraction of a single slit: a broad central peak with faint side fringes.</p>
     <p>Notice what is not being claimed. The electron is not a wave one moment and a particle the next. One psi wave carries all the possibilities, and the detector turns them into a single dot.</p>`,
   math: `
     <p>The wavelength of any particle follows from its momentum p = mv (de Broglie):</p>
@@ -39,7 +39,7 @@ export default {
       ['Electron at 4 × 10⁶ m/s', 'λ ≈ 0.18 nm'],
       ['Thrown ball (0.15 kg, 40 m/s)', 'λ ≈ 10⁻³⁴ m, far too small to see'],
       ['Stripe spacing', 'λL / d'],
-      ['One slit closed', 'One smooth blob, no stripes'],
+      ['One slit closed', 'No two-slit stripes; one broad diffraction peak with faint side fringes'],
     ],
     note: 'Two-slit interference has been seen with electrons, neutrons, atoms and even large molecules of hundreds of atoms. The scene here stretches the sizes so the stripes are easy to see.',
   },
@@ -58,9 +58,9 @@ export default {
     },
     {
       q: 'You close one slit. Why do the stripes disappear?',
-      options: ['Half the electrons are lost', 'Only one set of ripples is left, so nothing can interfere', 'The electrons slow down', 'The wavelength becomes zero'],
+      options: ['Half the electrons are lost', 'Only one set of ripples is left, so the two slits cannot interfere', 'The electrons slow down', 'The wavelength becomes zero'],
       answer: 1,
-      why: 'Stripes come from the psi waves of both slits adding and cancelling. With one slit open there is a single wave and a smooth pattern.',
+      why: 'The stripes come from the psi waves of both slits adding and cancelling. With one slit open only that slit’s own diffraction remains: a broad peak with faint side fringes.',
     },
   ],
   terms: [
@@ -351,8 +351,8 @@ counts, _ = np.histogram(hits, bins=56)
         }
         const pr = Math.round(100 * predicted());
         if (st.closed) {
-          ctx.log(`One slit: ${lobe} of ${N} dots (${pct(lobe, N)}%) in a single smooth blob. Predicted ${pr}%.`, 'ok');
-          ctx.log('No stripes: only one wave, so nothing can cancel it.', 'dim');
+          ctx.log(`One slit: ${lobe} of ${N} dots (${pct(lobe, N)}%) in the central peak. Predicted ${pr}%.`, 'ok');
+          ctx.log('The two-slit stripes are gone. What is left is the wide diffraction pattern of one slit.', 'dim');
         } else {
           ctx.log(`Bright bands: ${bright} dots (${pct(bright, inZone)}%).  Dark bands: ${dark} dots (${pct(dark, inZone)}%).`, 'ok');
           ctx.log(`Predicted from the wave: about ${pr}% in the bright bands.`, 'ok');
