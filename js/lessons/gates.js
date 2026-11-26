@@ -22,14 +22,14 @@ export default {
     <p>An ordinary logic gate throws information away. An AND gate takes in two bits and gives out one, and an output of 0 could have come from three different inputs. XOR has the same problem. Look at the output and you cannot work out what went in, so these gates are not reversible.</p>
     <h4>Gates that can be undone</h4>
     <p>A quantum gate has to be a unitary process, one that leaves no record of any value inside it. That forces two rules. The gate must be reversible, so the input can always be recovered from the output. It must also give out as many qubits as it takes in. On the Bloch sphere a single-qubit gate is a rotation, and the opposite rotation undoes it. This is why H followed by H changes nothing.</p>
-    <h4>Two kinds are enough</h4>
-    <p>Theorists have shown that two kinds of gate are enough to build any computation on qubits.</p>
+    <h4>A small set is enough</h4>
+    <p>Theorists have shown that one-qubit rotations together with CNOT can build any computation on qubits. A short fixed menu also works: H, T and CNOT can approximate any computation as closely as you like. H and CNOT on their own are not enough. Circuits made only from them, even with S added, can be simulated efficiently on an ordinary computer.</p>
     <ul>
-    <li>A one-qubit gate that turns a definite state into an equal blend, such as H. For a photon this can be a crystal that turns the polarisation by 45°. For the magnet of an atomic nucleus it is a short magnetic pulse.</li>
+    <li>One-qubit rotations, such as H, which turns a definite state into an equal blend, and T. For a photon this can be a crystal that turns the polarisation by 45°. For the magnet of an atomic nucleus it is a short magnetic pulse.</li>
     <li>A two-qubit gate that flips one qubit, the target, when the other, the control, is 1. This is CNOT. Unlike classical XOR it passes the control through unchanged, and that makes it reversible.</li>
     </ul>
     <h4>What CNOT does to a blend</h4>
-    <p>If the control is plainly |0⟩ or |1⟩, CNOT behaves like a classical gate. Now put the control in (|0⟩ + |1⟩)/√2 and the target in |0⟩. The |0⟩ possibility leaves the target alone and the |1⟩ possibility flips it. Both possibilities survive, and the output is (|00⟩ + |11⟩)/√2. Neither qubit has a state of its own any more. This is entanglement, made by one H and one CNOT. The same kind of correlation is used to test whether nature can be explained by hidden values.</p>
+    <p>If the control is plainly |0⟩ or |1⟩, CNOT behaves like a classical gate. Now put the control in (|0⟩ + |1⟩)/√2 and the target in |0⟩. The |0⟩ possibility leaves the target alone and the |1⟩ possibility flips it. Both possibilities survive, and the output is (|00⟩ + |11⟩)/√2. Neither qubit has a definite arrow of its own any more; on its own, each behaves like a fair coin. This is entanglement, made by one H and one CNOT. The same kind of correlation is used to test whether nature can be explained by hidden values.</p>
     <h4>Phase gates and order</h4>
     <p>Z, S and T change only phase, which one measurement cannot see. A later H turns the phase into a difference in probabilities, as in H Z H = X. Swapping the order of two gates usually gives a different result, so the order of the keys you press matters.</p>
     <h4>Different hardware, same gates</h4>
@@ -73,7 +73,7 @@ export default {
     ['Hadamard gate', 'H: a half turn about the axis between x and z. It swaps |0⟩ with |+⟩ and |1⟩ with |−⟩.'],
     ['Phase gates', 'S and T: turns about the z axis by 90° and 45°. They change the phase but not P(0) or P(1).'],
     ['Rotation axis', 'The line through the sphere’s centre that a gate turns the arrow around.'],
-    ['Universal gate set', 'A small collection of gates that can be combined to make any computation. A blend-making one-qubit gate and CNOT are enough for qubits.'],
+    ['Universal gate set', 'A small collection of gates that can be combined to make any computation. One-qubit rotations plus CNOT are enough for qubits, and H, T and CNOT can approximate anything. H and CNOT alone are not enough.'],
     ['Control and target', 'In a CNOT, the control qubit decides whether the target qubit is flipped. The control passes through unchanged.'],
   ],
   code: `
