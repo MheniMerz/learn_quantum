@@ -6,7 +6,7 @@ export default {
   short: 'Entanglement',
   track: 'computing',
   kicker: 'Entanglement',
-  blurb: 'Link two qubits so that neither has a state of its own, yet their results always match.',
+  blurb: 'Link two qubits so that neither has a definite state of its own, yet their results always match.',
   overview: {
     text: 'Put one qubit into a superposition, then use it to control a second one. The pair is now entangled: the whole has a definite state, but each qubit alone does not. Watch each arrow shrink to nothing while the violet link appears.',
     bullets: [
@@ -36,11 +36,11 @@ export default {
     <p>Each outcome has probability ½ for A alone. After A is read as 0, B must read 0; after A is read as 1, B must read 1.</p>`,
   facts: {
     rows: [
-      ['|Φ⁺⟩', '(|00⟩ + |11⟩)/√2. Results always agree.'],
-      ['|Φ⁻⟩', '(|00⟩ − |11⟩)/√2. Results always agree.'],
-      ['|Ψ⁺⟩', '(|01⟩ + |10⟩)/√2. Results always differ.'],
-      ['|Ψ⁻⟩', '(|01⟩ − |10⟩)/√2. Results always differ.'],
-      ['One qubit alone', 'Bloch arrow of length 0: a fair coin'],
+      ['|Φ⁺⟩', '(|00⟩ + |11⟩)/√2. Read as 0 or 1: always agree.'],
+      ['|Φ⁻⟩', '(|00⟩ − |11⟩)/√2. Read as 0 or 1: always agree.'],
+      ['|Ψ⁺⟩', '(|01⟩ + |10⟩)/√2. Read as 0 or 1: always differ.'],
+      ['|Ψ⁻⟩', '(|01⟩ − |10⟩)/√2. Read as 0 or 1: always differ.'],
+      ['One qubit of a Bell pair', 'Bloch arrow of length 0: a fair coin. Weaker entanglement gives a shorter arrow, not always a fair coin.'],
     ],
     note: 'Entangled pairs of photons, ions and superconducting qubits are made in labs every day. Entanglement is the resource behind quantum teleportation and quantum networks.',
   },
@@ -66,7 +66,7 @@ export default {
     why: 'The pair as a whole has a definite state, but each half alone is completely random. The correlation only appears when the two lists of results are compared.',
   }],
   terms: [
-    ['Entanglement', 'A state of two or more qubits that cannot be written as a separate state for each qubit.'],
+    ['Entanglement', 'A state of two or more qubits that cannot be built from separate states for each qubit, not even by mixing such states at random.'],
     ['Bell state', 'One of four maximally entangled two-qubit states: Φ⁺, Φ⁻, Ψ⁺ and Ψ⁻.'],
     ['CNOT', 'A two-qubit gate that flips the target qubit when the control qubit is 1.'],
     ['Correlation', 'A match between results measured on separate qubits. Entangled pairs show perfect correlation in this basis.'],
