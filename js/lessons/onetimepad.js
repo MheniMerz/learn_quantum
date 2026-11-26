@@ -22,7 +22,7 @@ export default {
     <h4>The lock nobody can pick</h4>
     <p>Now shift every letter by a different amount, and let only Alice and Bob know the list of shifts. Eve is stuck: the hidden text could be anything of that length, and every choice fits the cipher equally well. This is the one-time pad. It has three rules: the key is random, it is as long as the message, and it is used once and then thrown away.</p>
     <h4>Text as bits</h4>
-    <p>Computers write letters as numbers in binary. In the ASCII table each letter is 8 bits, so H is 01001000 and I is 01001001. There is nothing secret about the table.</p>
+    <p>Computers write letters as numbers in binary. ASCII gives each letter a 7-bit code, usually stored in an 8-bit byte, so H is 01001000 and I is 01001001. There is nothing secret about the table.</p>
     <h4>Locking with XOR</h4>
     <p>With bits, the rule is simple. Where the key bit is 0, keep the message bit. Where it is 1, flip it. For example 11110000 locked with 10101010 gives 01011010. Bob applies the same key the same way, and every flipped bit flips back. If the key is random, each cipher bit is 0 or 1 with equal odds, whatever the message said.</p>
     <h4>Why a key must not be reused</h4>
@@ -40,7 +40,7 @@ export default {
     <div class="eq">c₁ ⊕ c₂ = (m₁ ⊕ k) ⊕ (m₂ ⊕ k) = m₁ ⊕ m₂</div>`,
   facts: {
     rows: [
-      ['One letter', '8 bits (ASCII)'],
+      ['One letter', '8 bits (a 7-bit ASCII code in a byte)'],
       ['"HI" in bits', '01001000 01001001'],
       ['XOR rule', 'Key 0 keeps a bit, key 1 flips it'],
       ['Key needs to be', 'Random, as long as the message, used once'],
@@ -59,7 +59,7 @@ export default {
       q: 'Why can Eve learn nothing from a ciphertext made with a random one-time key?',
       options: ['She cannot see the cipher', 'The cipher is too long to read', 'Some key would turn the cipher into any message of that length', 'The key is written in a secret alphabet'],
       answer: 2,
-      why: 'For any message of the right length, there is a key that gives exactly this cipher. All messages are equally likely, so the cipher gives no clue.',
+      why: 'For any message of the right length, there is a key that gives exactly this cipher. So the cipher adds nothing to what Eve already guessed: any message she thought likely beforehand stays exactly as likely.',
     },
     {
       q: 'Alice locks two different messages with the same key. Eve XORs the two ciphertexts. What does she get?',
@@ -72,7 +72,7 @@ export default {
     ['Encryption key', 'The secret used to lock and unlock a message. Here it is a list of random bits.'],
     ['One-time pad', 'Locking with a random key as long as the message, used once. It cannot be broken.'],
     ['Bit', 'A binary digit, 0 or 1. A letter is stored as 8 bits.'],
-    ['ASCII', 'The standard table that gives every letter a number, written as 8 bits.'],
+    ['ASCII', 'The standard table that gives every letter a 7-bit number, usually stored as 8 bits.'],
     ['XOR (⊕)', 'Bitwise rule: the result is 1 when the two bits differ, 0 when they match. Applying it twice with one key restores the original.'],
     ['Ciphertext', 'The locked message. It travels in the open and looks like random bits.'],
     ['Key distribution', 'Getting the same secret key to both Alice and Bob without Eve learning it.'],
@@ -359,7 +359,7 @@ print(text)                                         # HI
         // Eve's view
         const other = MSGS[(st.msg + 1) % MSGS.length], ob = toBits(other);
         ctx.log(`Eve sees only the cipher. With another key it could just as well be "${other}" (key ${bstr(xor(rC.bits, ob))}).`, 'warn');
-        ctx.log('She cannot tell which key is real, so every message is equally likely.', 'dim');
+        ctx.log('She cannot tell which key is real, so the cipher tells her nothing she did not already know.', 'dim');
         if (info) { await ctx.wait(0.4); logLeak(info); }
         ctx.log('Bob applies the same key to the cipher.', 'dim');
         for (let i = 0; i < NB; i++) await decStep(i, 0.4);
