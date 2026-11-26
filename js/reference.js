@@ -38,7 +38,7 @@ export const REFERENCE = `
 
 <h4>Networking protocols</h4>
 <table class="facts">
-<tr><th>BB84</th><td>Quantum key distribution with single photons in two bases. An eavesdropper causes about 25% errors in the sifted key.</td></tr>
+<tr><th>BB84</th><td>Quantum key distribution with single photons in two bases. An eavesdropper who measures every photon causes about 25% errors in the sifted key. The public channel must be authenticated.</td></tr>
 <tr><th>E91</th><td>Key distribution from shared entangled pairs, checked with a Bell test.</td></tr>
 <tr><th>Teleportation</th><td>Moves an unknown qubit state using one entangled pair and two classical bits.</td></tr>
 <tr><th>Entanglement swapping</th><td>A Bell measurement in the middle joins two short entangled links into one long one.</td></tr>
@@ -49,7 +49,7 @@ export const REFERENCE = `
 <table class="facts">
 <tr><th>Superconducting qubit</th><td>Runs near 15 mK; gate times of tens of nanoseconds.</td></tr>
 <tr><th>Fibre loss at 1550 nm</th><td>About 0.2 dB per km. After 100 km, 1 photon in 100 arrives.</td></tr>
-<tr><th>No-cloning theorem</th><td>An unknown quantum state cannot be copied, so quantum signals cannot be amplified.</td></tr>
+<tr><th>No-cloning theorem</th><td>An unknown quantum state cannot be copied, so a qubit cannot be boosted along the way like an ordinary signal.</td></tr>
 <tr><th>Grover speed-up</th><td>About (π/4)·√N steps to find one item among N.</td></tr>
 </table>
 
