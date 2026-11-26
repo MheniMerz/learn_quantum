@@ -322,7 +322,7 @@ S = E[0,0] + E[1,0] + E[1,1] - E[0,1]        # 2.83 > 2
         const { e, S, se } = verdict();
         ctx.log(`Correlations: E(a,b) ${f2(e[0][0])}, E(a′,b) ${f2(e[1][0])}, E(a′,b′) ${f2(e[1][1])}, E(a,b′) ${f2(e[0][1])}`);
         ctx.log(`S = ${S.toFixed(2)} ± ${se.toFixed(2)}.  Local-realistic limit: 2.`, 'hi');
-        if (S - 2 > 2 * se) ctx.log('S is well above 2: no pre-agreed instruction set can produce this.', 'ok');
+        if (S - 2 > 2 * se) ctx.log('S is above 2 by more than twice its uncertainty: strong evidence against any pre-agreed instruction set. More pairs make the case stronger.', 'ok');
         else if (S > 2) ctx.log('S is above 2 by less than the scatter. Too few pairs to say. Try more.', 'warn');
         else ctx.log('S is at or below 2, as any instruction-set model must give.', 'ok');
         ctx.log('Entangled photons break the limit. Pre-agreed answers cannot account for them.', 'dim');
