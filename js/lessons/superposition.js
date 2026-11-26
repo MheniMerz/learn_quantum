@@ -10,7 +10,7 @@ export default {
     text: 'A Hadamard gate (H) turns a qubit that is surely 0 into an equal blend of 0 and 1, a superposition. Reading it gives a fair coin flip. One shot tells you very little: you need many shots to see the odds. Add a second H and something surprising happens.',
     bullets: [
       { icon: 'dice', text: 'One H gate: each shot reads 0 or 1 at random, about half each.' },
-      { icon: 'hist', text: 'The bar chart fills as shots come in. The tally shows the blend, a single shot cannot.' },
+      { icon: 'hist', text: 'The bar chart fills as shots come in. The tally gives the odds of 0 and 1, which a single shot cannot. A second H tests whether the blend was real.' },
       { icon: 'wave', text: 'Two H gates in a row: the answer is always 0. The two paths interfere.' },
     ],
   },
@@ -24,7 +24,7 @@ export default {
     <ul>
     <li>It is not a qubit in two places at once. A measurement always finds one result.</li>
     <li>It is not simply ignorance. The qubit is not secretly 0 or 1 with a coin toss hidden from you.</li>
-    <li>It does not apply to everyday objects. A coin cannot be in a blend of heads and tails, because it is large and constantly interacts with its surroundings.</li>
+    <li>Quantum theory sets no size limit. But a large object like a coin constantly interacts with its surroundings, which wipes out any sign of a blend almost instantly. Experiments have still put a vibrating crystal of about 16 micrograms into a superposition.</li>
     </ul>
     <h4>What the state tells you</h4>
     <p>The quantum state holds everything that can be known about the object. It does not hand you the outcome of every measurement, as a classical state would. It gives the probabilities for each outcome of any measurement you choose. That is why the histogram in this lesson matters. One shot gives a plain 0 or 1, and only many shots on identically prepared qubits show the odds that the state contains.</p>`,
