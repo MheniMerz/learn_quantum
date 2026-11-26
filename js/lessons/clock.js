@@ -21,7 +21,7 @@ export default {
     <p>A clock is any device that repeats the same motion again and again and counts the repeats. A weight on a spring, a vibrating quartz crystal and a swinging pendulum all qualify. You can only call a clock good by comparing it with other clocks that you trust. If one clock disagrees with a whole shelf of its neighbours, the odd one out is the faulty one.</p>
     <p>Two things make a clock easy to check. Its ticks should come at a very high rate, because two clocks that differ slightly drift apart sooner when there are more ticks to count. And the clocks should be as alike as possible. A good pendulum clock is still only right to about a second in twelve years.</p>
     <h4>Why atoms are the perfect pendulum</h4>
-    <p>Quantum physics supplies something no factory can: perfect copies. Every atom of a given kind is exactly identical to every other, and the energy levels of its electrons are fixed. The gap between two levels sets a frequency, the energy difference divided by Planck's constant. Every caesium atom in the universe has the same one.</p>
+    <p>Quantum physics supplies something no factory can: perfect copies. Every atom of a given kind is exactly identical to every other, and the energy levels of its electrons are fixed. The gap between two levels sets a frequency, the energy difference divided by Planck's constant. Every undisturbed caesium atom in the universe has the same one. Fields, heat, motion and even gravity shift it slightly, so real clocks shield the atoms and correct for what remains.</p>
     <h4>The basic atomic clock</h4>
     <p>Hot caesium gives off a beam of atoms. They cross a box where microwaves push on their electrons, much as you push a child on a swing. Push at the wrong rhythm and little happens. Push at the atoms' rhythm and they flip to the higher level. A detector counts how many flipped. An electronic circuit adjusts the microwave frequency to make that count as large as it can be, and holds it there.</p>
     <p>Once it is locked, a counter tallies the microwave cycles. After 9,192,631,770 of them, one second has passed. That count is now the official definition of the second.</p>
@@ -54,7 +54,7 @@ export default {
       q: 'Why are atoms such good pendulums for a clock?',
       options: ['They swing more slowly than quartz', 'Every atom of one kind is identical and its frequency is fixed by nature', 'They can be tuned to any frequency you like', 'They do not move at all'],
       answer: 1,
-      why: 'Atoms of one kind are exact copies with the same energy levels, so their transition frequency is the same everywhere. Two clocks built on them start out identical.',
+      why: 'Atoms of one kind are exact copies with the same energy levels, so their undisturbed transition frequency is the same everywhere. Real clocks still have to control the small shifts from their surroundings to agree.',
     },
     {
       q: 'You increase the time the atoms spend in the microwaves from 1 ms to 1 s. What happens to the resonance line?',
