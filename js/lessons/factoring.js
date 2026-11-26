@@ -12,7 +12,7 @@ export default {
     text: 'Multiplying two big primes is easy. Splitting the product back into primes is brutally hard, and secure websites rely on that. Shor’s algorithm turns factoring into spotting the period of a repeating pattern, and quantum interference is very good at that.',
     bullets: [
       { icon: 'list', text: 'Powers of a, taken modulo N, form a pattern that repeats. Its period r gives away the factors.' },
-      { icon: 'wave', text: 'Interference cancels every outcome except peaks spaced by (register size) / r.' },
+      { icon: 'wave', text: 'Interference piles the odds onto peaks spaced by (register size) / r. With most register sizes a little probability also lands between them.' },
       { icon: 'lock', text: 'Break the number and you break public-key encryption such as RSA.' },
     ],
   },
@@ -44,7 +44,7 @@ export default {
       ['Hard direction', 'Splitting a big number into primes'],
       ['Easy direction', 'Multiplying, or checking a candidate factor'],
       ['Shor, 1994', 'Cost grows roughly as the cube of the digit count'],
-      ['Needed for 15', 'A few qubits, as in this 4-qubit register'],
+      ['Needed for 15', 'This 4-qubit input register, plus a second register for aˣ mod N and some working space. General-purpose Shor needs more input qubits for precision.'],
       ['Other uses', 'Simulating molecules and materials, faster search'],
       ['Approaches', 'Superconducting circuits, trapped ions, atoms in silicon'],
     ],
