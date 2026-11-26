@@ -7,7 +7,7 @@ export default {
   kicker: 'The qubit',
   blurb: 'One qubit, drawn as an arrow inside a sphere. Steer it, then measure it.',
   overview: {
-    text: 'A bit is 0 or 1. A qubit can be 0, 1, or a blend of both called a superposition. Every possible state of one qubit is a point on this sphere: |0⟩ at the top, |1⟩ at the bottom, and all the blends in between.',
+    text: 'A bit is 0 or 1. A qubit can be 0, 1, or a blend of both called a superposition. Every pure state of one qubit is a point on this sphere: |0⟩ at the top, |1⟩ at the bottom, and all the blends in between. Noisy, mixed states sit inside it.',
     bullets: [
       { icon: 'sphere', text: 'The arrow is the state. Its height sets the odds of reading 0 or 1.' },
       { icon: 'rotr', text: 'The angle around the equator is the phase. It matters when qubits interfere.' },
@@ -15,7 +15,7 @@ export default {
     ],
   },
   deeper: `
-    <p>Information is always stored in something physical. In today’s computers a bit is a tiny capacitor that is nearly full of electrons for 1 or nearly empty for 0, and the circuits make sure it is never left half full. Even though the electrons obey quantum physics, no circuit part is in a superposition or entangled with another, so these machines are called classical computers.</p>
+    <p>Information is always stored in something physical. In today’s computers a bit is a tiny capacitor that is nearly full of electrons for 1 or nearly empty for 0, and the circuits make sure it is never left half full. Even though the electrons obey quantum physics, each bit is held in states so clearly different that no useful superposition of 0 and 1 survives, so these machines are called classical computers.</p>
     <h4>One quantum object, two outcomes</h4>
     <p>A qubit is a single quantum object with two distinguishable states. For a photon they can be vertical and horizontal polarisation. For an electron they can be the upper and lower of two paths. A measurement gives 0 or 1, as for a bit. The difference is that you can choose how to measure. A photon prepared diagonal gives a random answer if you ask vertical or horizontal, and a certain answer if you ask diagonal or antidiagonal. So the state of a qubit does not stand for one hidden 0 or 1.</p>
     <h4>Where bits and qubits part ways</h4>
@@ -41,7 +41,7 @@ export default {
     rows: [
       ['Basis states', '|0⟩ (north pole) and |1⟩ (south pole)'],
       ['Polar angle θ', '0° to 180°. Sets the probabilities.'],
-      ['Phase φ', '0° to 360°. Invisible to a single measurement.'],
+      ['Phase φ', '0° to 360°. Invisible to a 0-or-1 measurement, but other measurements can see it.'],
       ['Equator', 'All the 50/50 states: |+⟩, |−⟩, |+i⟩, |−i⟩'],
       ['After measuring', 'The state is |0⟩ or |1⟩. The blend is gone.'],
     ],
