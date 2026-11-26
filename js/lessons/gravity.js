@@ -27,7 +27,7 @@ export default {
     <p>A reactor cannot be carried into a field, but a cloud of atoms can. Atoms are cooled with laser light until they barely move, then launched upwards inside a vacuum tube. A first dim pulse gives each atom a fifty-fifty chance of receiving a small push, so it ends up with two possible futures: pushed, on a higher arc, or not pushed, on a lower one.</p>
     <p>About half a second later a brighter pulse pushes with certainty. It turns the two possibilities round so that they head back towards each other. Another half second on, a third dim pulse mixes them where they meet. An atom reaching a given detector could have come by either arc, and the two routes interfere.</p>
     <h4>Reading out g</h4>
-    <p>Gravity changed the speed, and so the ruler, differently along the two arcs. The share of atoms that leave by each port therefore tells you the local gravity. Carry the instrument from place to place and small differences appear. Atom gravimeters first worked in 1991. By 1999 they reached a few parts in a billion, and later versions a few parts in ten billion. Making them portable enough for field surveys is the current goal.</p>`,
+    <p>For the atoms the bookkeeping is different from the neutrons. Each laser pulse stamps the phase of the light onto the part of the atom it pushes, and that phase depends on where the atom is at that moment. Because gravity keeps pulling the atoms down between pulses, the stamps on the two arcs no longer cancel, and they add up to a phase k<sub>eff</sub>gT². The share of atoms that leave by each port therefore tells you the local gravity. Carry the instrument from place to place and small differences appear. Atom gravimeters first worked in 1991. By 1999 they reached a few parts in a billion, and later versions a few parts in ten billion. Making them portable enough for field surveys is the current goal.</p>`,
   math: `
     <p>Two laser beams pointing in opposite directions give each atom a recoil kick, written as an effective wavenumber. For rubidium light of 780 nm:</p>
     <div class="eq">k<sub>eff</sub> = 2 · 2π / λ ≈ 1.6 × 10<sup>7</sup> rad/m</div>
@@ -45,7 +45,7 @@ export default {
       ['Underground signal', 'About 10⁻⁷ to 10⁻⁵ m/s² over ore bodies and caves'],
       ['Precision', 'A few parts in 10⁹ (1999), a few parts in 10¹⁰ (2010s)'],
     ],
-    note: 'This lab uses scaled drawings: the real arcs are separated by well under a millimetre, and real towers are tens of centimetres tall. The phase formula and the sizes of g and k_eff are real.',
+    note: 'This lab uses scaled drawings. In a real instrument the two arcs separate by about 1 mm for T = 0.1 s and about 6 mm for T = 0.5 s, and the atoms travel from tens of centimetres up to about a metre, depending on T. The phase formula and the sizes of g and k_eff are real.',
   },
   quiz: [
     {
@@ -56,9 +56,9 @@ export default {
     },
     {
       q: 'What creates the phase difference between the upper and lower arc?',
-      options: ['A detector records which arc the atom took', 'The laser heats one arc more than the other', 'Gravity changes the atom’s speed, and so its quantum ruler, differently on the two arcs', 'The two arcs collide in the middle'],
+      options: ['A detector records which arc the atom took', 'The laser heats one arc more than the other', 'Gravity moves the falling atom relative to the laser light, so the pulses stamp different phases on the two arcs', 'The two arcs collide in the middle'],
       answer: 2,
-      why: 'Climbing against gravity slows an atom and stretches its quantum ruler. The two arcs end up with different ruler lengths, so their phases differ when they rejoin.',
+      why: 'Each pulse imprints the light’s phase at the atom’s position. Gravity shifts where the atom is at each pulse, so the two arcs collect different phases, k_eff·g·T² in total, and that sets which port it leaves by.',
     },
     {
       q: 'The instrument sits above a dense ore body. Compared with plain rock, what do you expect?',
