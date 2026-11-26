@@ -19,7 +19,7 @@ export default {
     <h4>Why the usual fix fails</h4>
     <p>A phone or internet line crosses a continent by boosting the signal every few tens of kilometres. For a qubit, boosting means copying, and an unknown quantum state cannot be copied. Reading the qubit and sending a fresh one on is no better, because a measurement disturbs the state. That is exactly what an eavesdropper does, and it is how Eve gets caught.</p>
     <h4>One way round</h4>
-    <p>Light loses almost nothing in space, so satellites can send photons over very long ground distances. Satellite key distribution has now been shown, and a satellite can serve as a relay in a network.</p>
+    <p>In empty space light is not absorbed the way it is in glass fibre. The beam still spreads out, and air and pointing errors cost more, but over long ground distances that loss grows far more slowly than in fibre, so satellites can link places very far apart. Satellite key distribution has now been shown, and a satellite can serve as a relay in a network.</p>
     <h4>Another way: entanglement</h4>
     <p>Teleportation shows that a qubit does not have to travel at all. If Alice and Bob share an entangled pair, they can teleport a qubit from one to the other. So the task becomes building shared entangled pairs over a long distance. A repeater does this in short hops. Each hop makes its own entangled pair and keeps trying until a signal announces success. A quantum memory holds each success while the neighbours catch up. Then a joint measurement at the repeater node, the same Bell measurement used in teleportation, links the two pairs. Its two neighbours become entangled with each other, though they never met. This is entanglement swapping. Two ordinary bits tell the end users which small fix is needed. Repeat along the chain to cover the full route.</p>
     <h4>What is still missing</h4>
@@ -33,10 +33,10 @@ export default {
     <p>Fibre loss of 0.2 dB per km means the chance that a photon survives L km is:</p>
     <div class="eq">p(L) = 10<sup>−0.2·L/10</sup> = 10<sup>−L/50</sup></div>
     <p>At 100 km that is 10<sup>−2</sup> = 1%. At 400 km it is 10<sup>−8</sup>, so on average you need 100 million tries per success.</p>
-    <p>With n repeaters the route has n + 1 segments of length L/(n + 1). Each segment is retried until it works, so the average number of tries in total is about:</p>
+    <p>With n repeaters the route has n + 1 segments of length L/(n + 1). Each segment is retried until it works. If every memory holds its pair perfectly and every swap succeeds, the average number of tries in total is about:</p>
     <div class="eq">(n + 1) · 10<sup>L/(50(n + 1))</sup> &nbsp; instead of &nbsp; 10<sup>L/50</sup></div>
-    <p>For 400 km with 3 repeaters: 4 × 10<sup>2</sup> = 400 tries rather than 10<sup>8</sup>.</p>
-    <p>Entanglement swapping: Alice–R and R–Bob are entangled pairs. A Bell measurement on the two qubits at R leaves Alice and Bob entangled, although they never met. Two ordinary bits then say which Pauli fix the pair needs.</p>`,
+    <p>For 400 km with 3 repeaters: 4 × 10<sup>2</sup> = 400 tries rather than 10<sup>8</sup>. This counts attempts, not time. Real repeaters also lose time to signalling delays, imperfect memories and swaps that sometimes fail.</p>
+    <p>Entanglement swapping: Alice–R and R–Bob are entangled pairs. A Bell measurement on the two qubits at R leaves Alice and Bob entangled, although they never met. Two ordinary bits then say which Pauli fix the pair needs. With several repeaters the fixes add up, so each node’s bits are combined with the ones before.</p>`,
   facts: {
     rows: [
       ['Fibre loss', '0.2 dB/km at 1550 nm'],
@@ -264,13 +264,19 @@ qc.measure([1, 2], [0, 1])   # A-B now entangled
       root.remove(g); g.material.dispose();
     };
     const sampleTries = (p) => (p >= 1 ? 1 : 1 + Math.floor(Math.log(1 - Math.random()) / Math.log1p(-p)));
-    const swapSim = () => {
-      const s = new QSim(4);
-      s.h(0); s.cx(0, 1); s.h(3); s.cx(3, 2);
+    // Each link is a Bell pair Φ⁺ twisted by a known Pauli frame {x, z} (X^x Z^z on one end).
+    // A merged link inherits the twists of both parts plus the new measurement results, so the
+    // swap is simulated with the real frames of the two links being joined.
+    const parityOdd = (s) => { let odd = 0; s.probs().forEach((pr, i) => { if ((i & 1) !== ((i >> 3) & 1)) odd += pr; }); return odd > 0.5; };
+    const swapSim = (fl = { x: 0, z: 0 }, fr = { x: 0, z: 0 }) => {
+      const s = new QSim(4); // qubits: 0 = left end, 1-2 = repeater memories, 3 = right end
+      s.h(0); s.cx(0, 1); if (fl.x) s.x(1); if (fl.z) s.z(1);
+      s.h(3); s.cx(3, 2); if (fr.x) s.x(2); if (fr.z) s.z(2);
       s.cx(1, 2); s.h(1);
       const b1 = s.measure(1), b2 = s.measure(2);
-      let odd = 0; s.probs().forEach((pr, i) => { if ((i & 1) !== ((i >> 3) & 1)) odd += pr; });
-      return { b1, b2, odd: odd > 0.5 };
+      const odd = parityOdd(s);
+      const t = s.clone(); t.h(0); t.h(3); // X-basis parity tells the phase twist
+      return { b1, b2, odd, frame: { x: odd ? 1 : 0, z: parityOdd(t) ? 1 : 0 } };
     };
 
     // animate attempts on one hop between node indices ia, ib; returns the sampled number of tries
@@ -283,7 +289,7 @@ qc.measure([1, 2], [0, 1])   # A-B now entangled
       for (let f = 0; f < fails; f++) await fly(pool[0], xa, xb, dur, 0.2 + 0.65 * Math.random());
       await fly(pool[0], xa, xb, dur, null);
       const arc = makeArc(ia, ib);
-      const l = { a: ia, b: ib, arc }; links.push(l);
+      const l = { a: ia, b: ib, arc, frame: { x: 0, z: 0 } }; links.push(l);
       refreshOrbs();
       await ctx.tween(0.5, (k) => arc.userData.grow(k), 'out');
       ctx.log(`Link ${label}: success after ${fmtInt(tries)} ${tries === 1 ? 'try' : 'tries'}${tries > 6 ? ' (the animation shows the last 6)' : ''}.`, 'ok');
@@ -312,11 +318,11 @@ qc.measure([1, 2], [0, 1])   # A-B now entangled
       for (let k = 1; k <= nRep; k++) {
         const ir = idx[k];
         const left = links.find((l) => l.b === ir), right = links.find((l) => l.a === ir);
-        const r = swapSim();
+        const r = swapSim(left.frame, right.frame);
         ctx.log(`Repeater ${k}: Bell measurement, results ${r.b1}${r.b2}.`, 'hi');
         for (const op of [5, 6, 7, 8]) { ctx.highlight(op); await ctx.wait(0.2); }
         await flash(nodes[ir]);
-        const merged = { a: left.a, b: right.b, arc: makeArc(left.a, right.b) };
+        const merged = { a: left.a, b: right.b, arc: makeArc(left.a, right.b), frame: r.frame };
         const old = [left, right];
         await ctx.tween(0.7, (kk) => {
           merged.arc.userData.grow(kk);
