@@ -23,7 +23,7 @@ export default {
     <h4>No resting at the bottom</h4>
     <p>Even the lowest rung is above zero. The lowest wave still has one bump, since a flat wave would not vanish at the walls. In plain terms, to hold an electron at one spot would give it a huge spread of momentum, and to give it zero momentum would leave its position wide open. The best compromise is the lowest rung. This is also why an electron does not spiral into the nucleus of an atom.</p>
     <h4>Light in, light out</h4>
-    <p>An electron climbs only when a photon of exactly the right energy arrives, hf = gap. A photon that is a little too strong or too weak goes straight through. This is a resonance, like pushing a swing at the right rhythm. After absorbing, the electron is in a blend of the two levels and its probability sloshes back and forth. That oscillation can radiate, and a photon leaves with the gap energy. Even a still excited state can fall by itself and send out a photon.</p>
+    <p>An electron climbs only when a photon of the right energy arrives, hf = gap. A photon that is clearly too strong or too weak goes straight through. This is a resonance, like pushing a swing at the right rhythm. The energy match is not quite enough: the jump must also be allowed. In a symmetric box like this one, light can only change n by an odd number, so 1 → 2 works but 1 → 3 does not, even though 8 E₁ matches that gap. Real atoms have similar rules. While the jump is under way the electron is in a blend of two rungs, and its probability sloshes back and forth at the gap frequency. Once the photon is fully absorbed the electron sits on the higher rung, and its probability cloud is still again. Later it falls back by itself and sends out a photon with the gap energy.</p>
     <h4>No little orbits</h4>
     <p>A real atom is three-dimensional. The electron has no orbit. Its psi wave fills a cloud around the nucleus, and a wave that circles round must also fit a whole number of wavelengths. Higher energy means more oscillations and a more intricate cloud.</p>
     <p>Because each kind of atom has its own ladder, the colours it absorbs and emits form a fingerprint. That is how sodium street lamps glow orange and how astronomers read the makeup of stars.</p>`,
@@ -33,12 +33,12 @@ export default {
     <p>For L = 1 nm the lowest rung is E₁ = 0.376 eV, and in general E₁ = 0.376 eV·nm² / L². So the energies scale as 1/L².</p>
     <p>A photon is absorbed or emitted when its energy equals a gap between rungs:</p>
     <div class="eq">hf = E<sub>m</sub> − E<sub>n</sub> = (m² − n²) E₁</div>
-    <p>From n = 1 the gaps are 3, 8, 15 E₁. From n = 2 they are 5 and 12 E₁. From n = 3 the gap is 7 E₁. A photon with wavelength λ has energy 1239.84 eV·nm / λ.</p>`,
+    <p>From n = 1 the gaps are 3, 8, 15 E₁. From n = 2 they are 5 and 12 E₁. From n = 3 the gap is 7 E₁. Light only drives jumps where n changes by an odd number, because the two waves must have opposite symmetry about the centre of the box. So 8 E₁ (1 → 3) and 12 E₁ (2 → 4) are forbidden. A photon with wavelength λ has energy 1239.84 eV·nm / λ.</p>`,
   facts: {
     rows: [
       ['Energy rungs', 'E = 1, 4, 9, 16 × E₁'],
-      ['Gaps from n = 1', '3, 8, 15 E₁'],
-      ['Gaps from n = 2', '5, 12 E₁'],
+      ['Gaps from n = 1', '3, 8, 15 E₁ (light cannot drive the 8)'],
+      ['Gaps from n = 2', '5, 12 E₁ (light cannot drive the 12)'],
       ['Gap from n = 3', '7 E₁'],
       ['E₁ for a 1 nm box', '0.376 eV'],
       ['Sodium lamp', 'Gap of 2.1 eV, orange light at 589 nm'],
@@ -158,20 +158,23 @@ print('3 E1 photon:', round(1239.84 / (3 * E1)), 'nm')
     const probBase = kit.line([V(0, 0.25, 0.35), V(1, 0.25, 0.35)], C.ink, { dashed: true, opacity: 0.35 });
     probBase.frustumCulled = false; root.add(probBase);
 
+    // psi = a·sin(n1·π·s)·e^(−iω1 t) + b·sin(n2·π·s)·e^(−iω2 t). Returns [Re ψ, |ψ|²].
+    // A single rung has a still |ψ|²; only a blend of two rungs makes it slosh, at the gap frequency.
     const psi = (s, t) => {
       const om = (m) => 0.9 * m * m;
-      const a = Math.sqrt(1 - wave.k);
-      let v = a * Math.sin(wave.n1 * Math.PI * s) * Math.cos(om(wave.n1) * t);
-      if (wave.k > 0) v += Math.sqrt(wave.k) * Math.sin(wave.n2 * Math.PI * s) * Math.cos(om(wave.n2) * t);
-      return v;
+      const a = Math.sqrt(1 - wave.k), b = Math.sqrt(wave.k);
+      const u1 = a * Math.sin(wave.n1 * Math.PI * s), u2 = b * Math.sin(wave.n2 * Math.PI * s);
+      const re = u1 * Math.cos(om(wave.n1) * t) + u2 * Math.cos(om(wave.n2) * t);
+      const im = -u1 * Math.sin(om(wave.n1) * t) - u2 * Math.sin(om(wave.n2) * t);
+      return [re, re * re + im * im];
     };
     const drawWave = (t) => {
       const W = boxW(), x0 = CX - W / 2;
       const pw = waveLine.geometry.attributes.position, pp = probLine.geometry.attributes.position;
       for (let i = 0; i < WN; i++) {
-        const s = i / (WN - 1), v = psi(s, t);
+        const s = i / (WN - 1), [v, d] = psi(s, t);
         pw.setXYZ(i, x0 + s * W, YW + AMP * v, 0);
-        pp.setXYZ(i, x0 + s * W, 0.25, 0.35 + 0.55 * v * v);
+        pp.setXYZ(i, x0 + s * W, 0.25, 0.35 + 0.55 * d);
       }
       pw.needsUpdate = true; pp.needsUpdate = true;
       waveLine.material.color.set(levelCol[wave.k > 0.5 ? wave.n2 : wave.n1]);
@@ -242,8 +245,8 @@ print('3 E1 photon:', round(1239.84 / (3 * E1)), 'nm')
     // send a photon of eps (units of E1) at the electron
     const shoot = async () => {
       const eps = st.eps, n = st.n;
-      let m = 0;
-      for (let q = n + 1; q <= 4; q++) if (Math.abs(eps - (q * q - n * n)) < 0.25) m = q;
+      let m = 0, forbidden = 0;
+      for (let q = n + 1; q <= 4; q++) if (Math.abs(eps - (q * q - n * n)) < 0.25) { if ((q - n) % 2) m = q; else forbidden = q; }
       const hex = colorFor(eps * E1());
       const p = newPhoton(hex, NOZ, YW, 0);
       if (m) {
@@ -251,6 +254,10 @@ print('3 E1 photon:', round(1239.84 / (3 * E1)), 'nm')
         dropPhoton(p); flash(hex);
         ctx.log(`Photon ${describe(eps)}: matches the gap ${n} → ${m} (${m * m - n * n} E₁). Absorbed.`, 'ok');
         await jump(m);
+      } else if (forbidden) {
+        await fly(p, V(CX + boxW() / 2 + 2.2, YW, 0), 1.7, true);
+        dropPhoton(p);
+        ctx.log(`Photon ${describe(eps)}: matches the gap ${n} → ${forbidden}, but that jump is forbidden. In this box light can only change n by an odd number. It passes through.`, 'warn');
       } else {
         await fly(p, V(CX + boxW() / 2 + 2.2, YW, 0), 1.7, true);
         dropPhoton(p);
@@ -289,7 +296,8 @@ print('3 E1 photon:', round(1239.84 / (3 * E1)), 'nm')
           type: 'button', label: 'Let it decay', icon: 'repeat', onClick: async () => {
             if (busy) return;
             if (st.n === 1) { ctx.log('Already on the lowest rung. Nothing lower to drop to.', 'dim'); return; }
-            busy = true; await emit(1 + Math.floor(Math.random() * (st.n - 1))); busy = false;
+            const down = []; for (let q = 1; q < st.n; q++) if ((st.n - q) % 2) down.push(q); // allowed drops only
+            busy = true; await emit(down[Math.floor(Math.random() * down.length)]); busy = false;
           },
         },
         { type: 'readout', id: 'lv', label: 'Level n', value: '1' },
@@ -307,8 +315,8 @@ print('3 E1 photon:', round(1239.84 / (3 * E1)), 'nm')
         busy = true;
         setLevel(1);
         ctx.log(`Electron in a box ${st.L.toFixed(2)} nm wide. Rungs at 1, 4, 9, 16 E₁, with E₁ = ${E1().toFixed(2)} eV.`);
-        ctx.log('On n = 1 the gaps up are 3, 8 and 15 E₁.', 'dim');
-        const steps = [2, 3, 5];
+        ctx.log('On n = 1 the gaps up are 3, 8 and 15 E₁, but light can only drive the odd jumps (3 and 15).', 'dim');
+        const steps = [2, 8, 3, 5];
         for (const e of steps) {
           st.eps = e; ctx.ui.set('eps', e); show();
           await shoot();
